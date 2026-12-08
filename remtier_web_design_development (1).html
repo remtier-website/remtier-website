@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remtier — Websites Built to Turn Visitors Into Clients</title>
+    <meta name="description" content="Remtier (remtier.com) is a modern web design and development studio crafting fast, custom websites, e-commerce stores, and web apps.">
+
+    <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070D1F',
+                            900: '#0D162D',
+                            800: '#132040',
+                        },
+                        brand: {
+                            cyan: '#00E5FF',
+                            purple: '#7C4DFF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Utility Styles for Glassmorphism, Gradients & Animations -->
+    <style>
+        body {
+            background-color: #070D1F;
+            color: #F8FAFC;
+        }
+
+        /* Subtle Glassmorphic Card */
+        .glass-card {
+            background: rgba(13, 22, 45, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 229, 255, 0.28);
+            box-shadow: 0 18px 40px -15px rgba(0, 229, 255, 0.12);
+        }
+
+        /* Brand Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #00E5FF 0%, #7C4DFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Brand Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, #00E5FF 0%, #7C4DFF 100%);
+            transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-gradient:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px -6px rgba(0, 229, 255, 0.38);
+        }
+
+        /* Highlighted Popular Pricing Card Gradient Border */
+        .popular-card-wrap {
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.7), rgba(124, 77, 255, 0.7));
+            padding: 1.5px;
+            border-radius: 1.25rem;
+        }
+        .popular-card-inner {
+            background: #0B1328;
+            border-radius: calc(1.25rem - 1.5px);
+        }
+
+        /* Scroll-Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form Highlight Pulse when Pre-Selected */
+        @keyframes formHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.45); border-color: rgba(0, 229, 255, 0.8); }
+            100% { box-shadow: 0 0 0 14px rgba(0, 229, 255, 0); border-color: rgba(255, 255, 255, 0.08); }
+        }
+        .form-highlight {
+            animation: formHighlight 1.1s ease-out;
+        }
+
+        /* Shake Animation for Incorrect Admin PIN */
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .pin-shake {
+            animation: pinShake 0.4s ease-in-out;
+        }
+
+        /* Custom Dark Select Options */
+        select option {
+            background-color: #0D162D;
+            color: #F8FAFC;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-cyan/25 selection:text-brand-cyan overflow-x-hidden">
+
+    <!-- ========================================================= -->
+    <!-- 1. STICKY GLASSMORPHIC NAVBAR                             -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 bg-navy-950/80 backdrop-blur-lg border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <!-- Custom Inline SVG Logo (Remtier) -->
+                <a href="#" class="flex items-center gap-2.5 group" aria-label="Remtier Home">
+                    <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="remtierGradNav" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00E5FF"/>
+                                <stop offset="100%" stop-color="#7C4DFF"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Subtle Globe Arc -->
+                        <path d="M26 36C32.6274 36 38 30.6274 38 24C38 17.3726 32.6274 12 26 12" stroke="url(#remtierGradNav)" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+                        <path d="M29 35.4C31.8 32.5 33.4 28.4 33.4 24C33.4 19.6 31.8 15.5 29 12.6" stroke="url(#remtierGradNav)" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+                        <!-- Ascending Stair-Steps -->
+                        <path d="M6 34H13V26H20V18H27V11" stroke="url(#remtierGradNav)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Code Brackets </> -->
+                        <path d="M20.5 25.5L17.5 28.5L20.5 31.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M29.5 25.5L32.5 28.5L29.5 31.5" stroke="#7C4DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26.2 24.5L23.8 32.5" stroke="url(#remtierGradNav)" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="font-heading font-extrabold text-xl tracking-tight leading-none">
+                        <span class="text-white">rem</span><span class="text-gradient">tier</span><span class="text-slate-400 font-semibold text-sm">.com</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
+                    <a href="#process" class="hover:text-white transition-colors">Process</a>
+                    <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-navy-950 rounded-xl btn-gradient">
+                        Start a Project
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900/95 backdrop-blur-xl border-b border-white/[0.08] px-4 pt-2 pb-5 space-y-1">
+            <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Services</a>
+            <a href="#showcase" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Showcase</a>
+            <a href="#process" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Process</a>
+            <a href="#pricing" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Pricing</a>
+            <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3 text-sm font-semibold text-navy-950 rounded-xl btn-gradient">
+                    Start a Project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================================= -->
+        <!-- 2. HERO SECTION                                           -->
+        <!-- ========================================================= -->
+        <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+            <!-- Ambient Radial Glows -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-cyan/15 blur-[120px]"></div>
+            <div class="pointer-events-none absolute top-20 -right-24 w-96 h-96 rounded-full bg-brand-purple/20 blur-[130px]"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                    <!-- Left Column: Copy & CTAs -->
+                    <div class="lg:col-span-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-200 mb-6">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
+                            </span>
+                            <span>Accepting New Projects</span>
+                        </div>
+
+                        <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight text-white">
+                            Websites built to turn <span class="text-gradient">visitors into clients.</span>
+                        </h1>
+
+                        <p class="mt-6 text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+                            We design and code fast, custom websites for businesses and creators. Clean layouts, sharp performance, and zero agency fluff—built to make your brand look unmistakable online.
+                        </p>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-navy-950 rounded-xl btn-gradient">
+                                <span>Get a Free Quote</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+                            <a href="#showcase" class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 rounded-xl transition-colors">
+                                View Showcase
+                            </a>
+                        </div>
+
+                        <!-- Clean Trust Strip -->
+                        <div class="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium text-slate-400">
+                            <span class="text-slate-300">Fast Delivery</span>
+                            <span class="text-brand-cyan">•</span>
+                            <span class="text-slate-300">Mobile-First</span>
+                            <span class="text-brand-cyan">•</span>
+                            <span class="text-slate-300">SEO Ready</span>
+                            <span class="text-brand-cyan">•</span>
+                            <span class="text-slate-300">Free SSL</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: High-Craft Dark Browser Mockup -->
+                    <div class="lg:col-span-6 relative">
+                        <!-- Floating Badge: 99/100 Speed -->
+                        <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl absolute -top-5 -right-3 z-20 border border-brand-cyan/30">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+                            <span class="text-xs font-semibold text-white">99/100 Speed</span>
+                        </div>
+
+                        <!-- Floating Badge: 100% Custom Code -->
+                        <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl absolute -bottom-4 -left-4 z-20 border border-brand-purple/35">
+                            <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                            <span class="text-xs font-semibold text-white">100% Custom Code</span>
+                        </div>
+
+                        <!-- Browser Window -->
+                        <div class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
+                            <!-- Browser Top Bar -->
+                            <div class="px-4 py-3 bg-navy-950/90 border-b border-white/[0.08] flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                </div>
+                                <div class="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-[11px] font-medium text-slate-400">
+                                    <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    <span>https://yourbrand.com</span>
+                                </div>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- Browser Content Preview -->
+                            <div class="p-5 sm:p-6 bg-gradient-to-b from-navy-900/90 to-navy-950/95 space-y-5">
+                                <!-- Mini Nav -->
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-5 h-5 rounded-md bg-gradient-to-br from-brand-cyan to-brand-purple"></div>
+                                        <div class="h-2.5 w-16 bg-white/80 rounded-full"></div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="h-2 w-8 bg-slate-600 rounded-full"></div>
+                                        <div class="h-2 w-8 bg-slate-600 rounded-full"></div>
+                                        <div class="h-5 w-14 rounded-md bg-gradient-to-r from-brand-cyan to-brand-purple"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Hero Card -->
+                                <div class="relative p-5 rounded-xl bg-white/[0.03] border border-white/[0.08] overflow-hidden">
+                                    <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-brand-cyan/15 blur-2xl"></div>
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-cyan/10 border border-brand-cyan/25 text-[10px] font-semibold text-brand-cyan mb-3">
+                                        Live Production Preview
+                                    </div>
+                                    <div class="space-y-2 max-w-[85%]">
+                                        <div class="h-3.5 w-4/5 bg-white/90 rounded-full"></div>
+                                        <div class="h-3.5 w-3/5 bg-gradient-to-r from-brand-cyan to-brand-purple rounded-full"></div>
+                                    </div>
+                                    <div class="mt-3 space-y-1.5">
+                                        <div class="h-2 w-full bg-slate-700 rounded-full"></div>
+                                        <div class="h-2 w-2/3 bg-slate-700 rounded-full"></div>
+                                    </div>
+                                    <div class="mt-4 flex items-center gap-2.5">
+                                        <div class="h-7 w-24 rounded-lg bg-gradient-to-r from-brand-cyan to-brand-purple"></div>
+                                        <div class="h-7 w-20 rounded-lg bg-white/5 border border-white/10"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Metrics Row -->
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+                                        <div class="text-[10px] text-slate-400">Load Time</div>
+                                        <div class="mt-1 font-heading font-bold text-sm text-brand-cyan">0.4s</div>
+                                        <div class="mt-2 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full w-11/12 bg-brand-cyan rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+                                        <div class="text-[10px] text-slate-400">Conversion</div>
+                                        <div class="mt-1 font-heading font-bold text-sm text-white">+42%</div>
+                                        <div class="mt-2 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full w-4/5 bg-brand-purple rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+                                        <div class="text-[10px] text-slate-400">SEO Score</div>
+                                        <div class="mt-1 font-heading font-bold text-sm text-emerald-400">100%</div>
+                                        <div class="mt-2 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full w-full bg-emerald-400 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile-only Badges -->
+                        <div class="flex sm:hidden items-center justify-center gap-3 mt-4">
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs font-semibold text-white">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 99/100 Speed
+                            </div>
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs font-semibold text-white">
+                                <span class="text-brand-cyan">&lt;/&gt;</span> 100% Custom Code
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. SERVICES SECTION (#services)                           -->
+        <!-- ========================================================= -->
+        <section id="services" class="py-20 sm:py-24 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">Services</p>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">What We Build</h2>
+                    <p class="mt-3 text-base text-slate-400">
+                        Tailored digital products engineered for speed, clarity, and measurable business growth.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Service 1 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white">Business Websites</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            Credible, fast multi-page sites that position your brand professionally and convert visitors into inquiries.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-brand-purple/15 border border-brand-purple/25 flex items-center justify-center text-brand-purple mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white">High-Converting Landing Pages</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            Focused, persuasive single-page sites designed for product launches, ad campaigns, and lead generation.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white">E-Commerce Stores</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            Smooth shopping, clean product showcases, and frictionless checkout experiences built to maximize sales.
+                        </p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-brand-purple/15 border border-brand-purple/25 flex items-center justify-center text-brand-purple mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white">Custom Web Apps &amp; Portals</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            Interactive dashboards, booking systems, client portals, and tailored tools built around your workflow.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. VISUAL SHOWCASE SECTION (#showcase)                    -->
+        <!-- ========================================================= -->
+        <section id="showcase" class="py-20 sm:py-24 border-t border-white/[0.06] bg-navy-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">Showcase</p>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">What We Can Build</h2>
+                    <p class="mt-3 text-base text-slate-400">
+                        Clean interfaces tailored to your industry. Pick a direction and we'll customize every detail for your brand.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Showcase Card 1: Modern Business & Agency Site -->
+                    <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+                        <div>
+                            <!-- Mini CSS Browser Mockup -->
+                            <div class="p-4 bg-navy-950/80 border-b border-white/[0.08]">
+                                <div class="rounded-xl bg-navy-900 border border-white/10 overflow-hidden">
+                                    <div class="px-3 py-2 bg-navy-950/90 border-b border-white/[0.06] flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="ml-2 text-[9px] text-slate-500">apexstudio.co</span>
+                                    </div>
+                                    <div class="p-4 space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <div class="h-2 w-12 bg-white/80 rounded-full"></div>
+                                            <div class="h-4 w-12 rounded bg-brand-cyan/20 border border-brand-cyan/40"></div>
+                                        </div>
+                                        <div class="py-2 space-y-1.5">
+                                            <div class="h-2.5 w-3/4 bg-white/90 rounded-full"></div>
+                                            <div class="h-2.5 w-1/2 bg-brand-cyan/80 rounded-full"></div>
+                                            <div class="h-1.5 w-5/6 bg-slate-600 rounded-full mt-2"></div>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2 pt-1">
+                                            <div class="p-2 rounded-lg bg-white/[0.04] text-center">
+                                                <div class="text-[10px] font-bold text-white">120+</div>
+                                                <div class="text-[8px] text-slate-400">Clients</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] text-center">
+                                                <div class="text-[10px] font-bold text-brand-cyan">99%</div>
+                                                <div class="text-[8px] text-slate-400">Uptime</div>
+                                            </div>
+                                            <div class="p-2 rounded-lg bg-white/[0.04] text-center">
+                                                <div class="text-[10px] font-bold text-brand-purple">4.9★</div>
+                                                <div class="text-[8px] text-slate-400">Rating</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Copy -->
+                            <div class="p-6">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-cyan">Business &amp; Agency</span>
+                                <h3 class="mt-1.5 font-heading font-bold text-xl text-white">Modern Business Site</h3>
+                                <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                                    Sharp hero messaging, trust metrics, service breakdowns, and instant lead-capture forms.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6">
+                            <button type="button" data-showcase-type="Business Website" class="showcase-btn inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan hover:text-white transition-colors cursor-pointer">
+                                <span>Request Something Like This</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Showcase Card 2: E-Commerce Storefront -->
+                    <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+                        <div>
+                            <!-- Mini CSS Browser Mockup -->
+                            <div class="p-4 bg-navy-950/80 border-b border-white/[0.08]">
+                                <div class="rounded-xl bg-navy-900 border border-white/10 overflow-hidden">
+                                    <div class="px-3 py-2 bg-navy-950/90 border-b border-white/[0.06] flex items-center justify-between">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        </div>
+                                        <span class="text-[9px] text-slate-500">novashop.store</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-purple/25 text-brand-cyan font-semibold">Cart (2)</span>
+                                    </div>
+                                    <div class="p-4 grid grid-cols-2 gap-2.5">
+                                        <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06] space-y-2">
+                                            <div class="h-12 rounded-md bg-gradient-to-br from-brand-cyan/25 to-brand-purple/25 flex items-center justify-center">
+                                                <div class="w-6 h-6 rounded-full bg-white/15"></div>
+                                            </div>
+                                            <div class="h-2 w-3/4 bg-white/80 rounded-full"></div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[10px] font-bold text-brand-cyan">$89</span>
+                                                <span class="h-4 w-8 rounded bg-white/10"></span>
+                                            </div>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.06] space-y-2">
+                                            <div class="h-12 rounded-md bg-gradient-to-br from-brand-purple/25 to-pink-500/20 flex items-center justify-center">
+                                                <div class="w-6 h-6 rounded-md bg-white/15"></div>
+                                            </div>
+                                            <div class="h-2 w-2/3 bg-white/80 rounded-full"></div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[10px] font-bold text-brand-cyan">$129</span>
+                                                <span class="h-4 w-8 rounded bg-brand-cyan/30"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Copy -->
+                            <div class="p-6">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-purple">Online Retail</span>
+                                <h3 class="mt-1.5 font-heading font-bold text-xl text-white">E-Commerce Storefront</h3>
+                                <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                                    Clean product grids, quick-view drawers, seamless cart experience, and secure payment integration.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6">
+                            <button type="button" data-showcase-type="E-Commerce Store" class="showcase-btn inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan hover:text-white transition-colors cursor-pointer">
+                                <span>Request Something Like This</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Showcase Card 3: Custom Web App / Dashboard -->
+                    <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+                        <div>
+                            <!-- Mini CSS Browser Mockup -->
+                            <div class="p-4 bg-navy-950/80 border-b border-white/[0.08]">
+                                <div class="rounded-xl bg-navy-900 border border-white/10 overflow-hidden">
+                                    <div class="px-3 py-2 bg-navy-950/90 border-b border-white/[0.06] flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span class="ml-2 text-[9px] text-slate-500">app.clientportal.io</span>
+                                    </div>
+                                    <div class="p-3.5 grid grid-cols-12 gap-2.5">
+                                        <!-- Mini Sidebar -->
+                                        <div class="col-span-3 space-y-2 border-r border-white/[0.06] pr-2">
+                                            <div class="h-2.5 w-full bg-brand-cyan/30 rounded"></div>
+                                            <div class="h-2 w-4/5 bg-slate-700 rounded"></div>
+                                            <div class="h-2 w-3/4 bg-slate-700 rounded"></div>
+                                            <div class="h-2 w-5/6 bg-slate-700 rounded"></div>
+                                        </div>
+                                        <!-- Mini Charts & Table -->
+                                        <div class="col-span-9 space-y-2.5">
+                                            <div class="flex items-end gap-1.5 h-12 px-2 pt-2 rounded-lg bg-white/[0.03]">
+                                                <div class="w-1/5 h-5 bg-slate-700 rounded-t"></div>
+                                                <div class="w-1/5 h-8 bg-brand-purple/60 rounded-t"></div>
+                                                <div class="w-1/5 h-6 bg-slate-700 rounded-t"></div>
+                                                <div class="w-1/5 h-10 bg-brand-cyan/80 rounded-t"></div>
+                                                <div class="w-1/5 h-7 bg-brand-purple/80 rounded-t"></div>
+                                            </div>
+                                            <div class="space-y-1.5">
+                                                <div class="flex justify-between items-center p-1.5 rounded bg-white/[0.03]">
+                                                    <div class="h-1.5 w-16 bg-slate-400 rounded-full"></div>
+                                                    <div class="h-1.5 w-8 bg-emerald-400/80 rounded-full"></div>
+                                                </div>
+                                                <div class="flex justify-between items-center p-1.5 rounded bg-white/[0.03]">
+                                                    <div class="h-1.5 w-14 bg-slate-400 rounded-full"></div>
+                                                    <div class="h-1.5 w-8 bg-brand-cyan/80 rounded-full"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Copy -->
+                            <div class="p-6">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-cyan">SaaS &amp; Portals</span>
+                                <h3 class="mt-1.5 font-heading font-bold text-xl text-white">Custom Web App</h3>
+                                <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                                    Interactive dashboards, analytics views, booking flows, and custom user portals built for scale.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6">
+                            <button type="button" data-showcase-type="Custom Web App" class="showcase-btn inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan hover:text-white transition-colors cursor-pointer">
+                                <span>Request Something Like This</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. 3-STEP PROCESS SECTION (#process)                      -->
+        <!-- ========================================================= -->
+        <section id="process" class="py-20 sm:py-24 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl reveal">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">Process</p>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">Simple 3-Step Workflow</h2>
+                    <p class="mt-3 text-base text-slate-400">
+                        Clear communication from day one. No confusing jargon—just steady progress to launch.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Step 01 -->
+                    <div class="glass-card rounded-2xl p-7 reveal">
+                        <span class="font-heading font-extrabold text-sm text-gradient">01.</span>
+                        <h3 class="mt-3 font-heading font-bold text-xl text-white">Share Your Idea</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            Tell us your goals, style preferences, and timeline. We'll map out the pages, features, and a clear quote.
+                        </p>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="glass-card rounded-2xl p-7 reveal">
+                        <span class="font-heading font-extrabold text-sm text-gradient">02.</span>
+                        <h3 class="mt-3 font-heading font-bold text-xl text-white">Design &amp; Build</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            We craft a responsive, fast website with live preview links so you can review progress and request refinements.
+                        </p>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="glass-card rounded-2xl p-7 reveal">
+                        <span class="font-heading font-extrabold text-sm text-gradient">03.</span>
+                        <h3 class="mt-3 font-heading font-bold text-xl text-white">Launch &amp; Support</h3>
+                        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                            We connect your domain, configure free SSL and SEO essentials, and deliver a smooth handover ready for clients.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. PACKAGES & PRICING SECTION (#pricing)                  -->
+        <!-- ========================================================= -->
+        <section id="pricing" class="py-20 sm:py-24 border-t border-white/[0.06] bg-navy-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 reveal">
+                    <div class="max-w-2xl">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">Pricing</p>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">Transparent Starting Packages</h2>
+                        <p class="mt-3 text-base text-slate-400">
+                            Choose a starting tier below—prices adapt to your preferred currency.
+                        </p>
+                    </div>
+
+                    <!-- Two-Way Synced Currency Selector -->
+                    <div class="flex items-center gap-2.5 self-start sm:self-end">
+                        <label for="pricing-currency" class="text-xs font-medium text-slate-400 uppercase tracking-wider">Currency</label>
+                        <select id="pricing-currency" aria-label="Select display currency" class="currency-sync px-3.5 py-2.5 text-sm font-semibold text-white bg-navy-900 border border-white/15 rounded-xl focus:outline-none focus:border-brand-cyan transition-colors cursor-pointer">
+                            <option value="USD">USD ($)</option>
+                            <option value="AED">AED (AED)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="SAR">SAR (SAR)</option>
+                            <option value="CAD">CAD (C$)</option>
+                            <option value="AUD">AUD (A$)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamically Rendered Pricing Cards (Live-Synced with Firebase / Admin Panel) -->
+                <div id="pricing-cards-container" class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 7. CONVERSION-FOCUSED CONTACT SECTION (#contact)          -->
+        <!-- ========================================================= -->
+        <section id="contact" class="relative py-20 sm:py-28 border-t border-white/[0.06] overflow-hidden">
+            <!-- Subtle Ambient Glow -->
+            <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[520px] h-72 rounded-full bg-brand-purple/15 blur-[130px]"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                    <!-- Left Column: Direct Contact Card -->
+                    <div class="lg:col-span-5 space-y-6 reveal">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">Contact</p>
+                            <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">
+                                Ready to launch your website?
+                            </h2>
+                            <p class="mt-4 text-base text-slate-400 leading-relaxed">
+                                Tell us what you're building and we'll send back a clear plan and estimate. No pressure, no pushy sales calls.
+                            </p>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 space-y-5">
+                            <!-- Direct Email + One-Click Copy -->
+                            <div>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Direct Email</p>
+                                <div class="mt-2 flex items-center justify-between gap-3">
+                                    <a id="public-email-link" href="mailto:info@remtier.com" class="font-heading font-semibold text-base sm:text-lg text-white hover:text-brand-cyan transition-colors break-all">
+                                        info@remtier.com
+                                    </a>
+                                    <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 transition-colors cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span id="copy-email-text">Copy Email</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Quick Chat -->
+                            <div class="pt-5 border-t border-white/[0.08]">
+                                <a id="public-whatsapp-link" href="https://wa.me/1234567890?text=Hi%20Remtier%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.34 5.008L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.524 0 10.02-4.496 10.02-10.021C22.055 6.495 17.556 2 12.031 2zm5.828 14.186c-.245.69-1.43 1.32-1.977 1.402-.504.075-1.158.107-1.872-.118-.434-.138-.99-.322-1.703-.63-2.992-1.292-4.946-4.316-5.096-4.516-.15-.2-1.216-1.618-1.216-3.086 0-1.468.77-2.19 1.043-2.49.273-.3.596-.375.795-.375.2 0 .398.002.572.01.184.009.43-.07.673.514.249.6.846 2.067.92 2.217.075.15.125.325.025.525-.1.2-.15.325-.299.5-.15.175-.315.39-.448.524-.15.15-.306.312-.131.612.174.3.776 1.28 1.667 2.074 1.146 1.022 2.112 1.339 2.411 1.489.3.15.473.125.647-.075.175-.2.746-.872.945-1.172.2-.3.398-.25.672-.15.274.1 1.741.821 2.04.971.299.15.498.225.572.35.075.125.075.724-.17 1.414z"/>
+                                    </svg>
+                                    <span>WhatsApp Quick Chat</span>
+                                </a>
+                            </div>
+
+                            <!-- Fast Response Note -->
+                            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-400">
+                                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                                </span>
+                                <span>Usually replies within a few hours</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Inquiry Form -->
+                    <div class="lg:col-span-7 reveal">
+                        <div id="contact-form-card" class="glass-card rounded-2xl p-6 sm:p-8">
+
+                            <form id="project-form" novalidate class="space-y-5">
+                                <!-- Name & Email -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="client-name" class="block text-sm font-medium text-slate-200 mb-1.5">Full Name <span class="text-brand-cyan">*</span></label>
+                                        <input type="text" id="client-name" name="name" required placeholder="Alex Morgan" class="w-full px-4 py-3 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors">
+                                        <p id="error-name" class="hidden mt-1.5 text-xs text-rose-400">Please enter your full name.</p>
+                                    </div>
+                                    <div>
+                                        <label for="client-email" class="block text-sm font-medium text-slate-200 mb-1.5">Email Address <span class="text-brand-cyan">*</span></label>
+                                        <input type="email" id="client-email" name="email" required placeholder="alex@company.com" class="w-full px-4 py-3 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors">
+                                        <p id="error-email" class="hidden mt-1.5 text-xs text-rose-400">Please enter a valid email address.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Project Type Dropdown -->
+                                <div>
+                                    <label for="project-type" class="block text-sm font-medium text-slate-200 mb-1.5">Project Type</label>
+                                    <select id="project-type" name="projectType" class="w-full px-4 py-3 text-sm text-white rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors cursor-pointer">
+                                        <option value="Landing Page">Landing Page</option>
+                                        <option value="Business Website" selected>Business Website</option>
+                                        <option value="E-Commerce Store">E-Commerce Store</option>
+                                        <option value="Custom Web App">Custom Web App</option>
+                                        <option value="Website Redesign">Website Redesign</option>
+                                    </select>
+                                </div>
+
+                                <!-- Estimated Budget Row (Two-Way Synced Currency + Budget Range) -->
+                                <div>
+                                    <label for="client-budget" class="block text-sm font-medium text-slate-200 mb-1.5">Estimated Budget</label>
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <select id="form-currency" name="currency" aria-label="Select budget currency" class="currency-sync sm:w-36 shrink-0 px-3.5 py-3 text-sm font-semibold text-white rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors cursor-pointer">
+                                            <option value="USD">USD ($)</option>
+                                            <option value="AED">AED (AED)</option>
+                                            <option value="EUR">EUR (€)</option>
+                                            <option value="GBP">GBP (£)</option>
+                                            <option value="INR">INR (₹)</option>
+                                            <option value="SAR">SAR (SAR)</option>
+                                            <option value="CAD">CAD (C$)</option>
+                                            <option value="AUD">AUD (A$)</option>
+                                        </select>
+                                        <select id="client-budget" name="budget" class="flex-1 px-4 py-3 text-sm text-white rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors cursor-pointer">
+                                            <!-- Populated dynamically by JavaScript -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Project Details -->
+                                <div>
+                                    <label for="client-message" class="block text-sm font-medium text-slate-200 mb-1.5">Project Details</label>
+                                    <textarea id="client-message" name="message" rows="4" placeholder="Tell us about your business, pages or features you need, and your ideal timeline..." class="w-full px-4 py-3 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/70 border border-white/10 focus:outline-none focus:border-brand-cyan transition-colors resize-y"></textarea>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
+                                    Send Project Inquiry
+                                </button>
+                            </form>
+
+                            <!-- Confirmation State (Hidden by default) -->
+                            <div id="form-success" class="hidden space-y-6 py-2">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-heading font-bold text-2xl text-white">Inquiry Ready to Send!</h3>
+                                    <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                                        Thanks, <span id="summary-name" class="font-semibold text-white"></span>. Review your summary below and choose how you'd like to send it instantly.
+                                    </p>
+                                </div>
+
+                                <!-- Summary Box -->
+                                <div class="p-4 rounded-xl bg-navy-950/80 border border-white/10 text-sm space-y-2.5">
+                                    <div class="flex justify-between gap-4">
+                                        <span class="text-slate-400">Project Type:</span>
+                                        <span id="summary-type" class="font-medium text-white text-right"></span>
+                                    </div>
+                                    <div class="flex justify-between gap-4">
+                                        <span class="text-slate-400">Estimated Budget:</span>
+                                        <span id="summary-budget" class="font-medium text-brand-cyan text-right"></span>
+                                    </div>
+                                    <div class="flex justify-between gap-4">
+                                        <span class="text-slate-400">Your Email:</span>
+                                        <span id="summary-email" class="font-medium text-white text-right break-all"></span>
+                                    </div>
+                                    <div class="pt-2.5 border-t border-white/[0.08]">
+                                        <span class="text-slate-400 block mb-1">Project Details:</span>
+                                        <p id="summary-message" class="text-slate-300 whitespace-pre-line"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Instant Action Buttons -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <a id="mailto-btn" href="#" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-navy-950 btn-gradient">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span>Open in Email App</span>
+                                    </a>
+                                    <a id="whatsapp-submit-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-colors">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.34 5.008L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.524 0 10.02-4.496 10.02-10.021C22.055 6.495 17.556 2 12.031 2zm5.828 14.186c-.245.69-1.43 1.32-1.977 1.402-.504.075-1.158.107-1.872-.118-.434-.138-.99-.322-1.703-.63-2.992-1.292-4.946-4.316-5.096-4.516-.15-.2-1.216-1.618-1.216-3.086 0-1.468.77-2.19 1.043-2.49.273-.3.596-.375.795-.375.2 0 .398.002.572.01.184.009.43-.07.673.514.249.6.846 2.067.92 2.217.075.15.125.325.025.525-.1.2-.15.325-.299.5-.15.175-.315.39-.448.524-.15.15-.306.312-.131.612.174.3.776 1.28 1.667 2.074 1.146 1.022 2.112 1.339 2.411 1.489.3.15.473.125.647-.075.175-.2.746-.872.945-1.172.2-.3.398-.25.672-.15.274.1 1.741.821 2.04.971.299.15.498.225.572.35.075.125.075.724-.17 1.414z"/>
+                                        </svg>
+                                        <span>Send via WhatsApp</span>
+                                    </a>
+                                </div>
+
+                                <button id="reset-form-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors cursor-pointer">
+                                    Send Another Inquiry
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 8. MINIMAL FOOTER                                         -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-white/[0.08] bg-navy-950 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <!-- Remtier SVG Logo -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                <a href="#" class="flex items-center gap-2" aria-label="Remtier Home">
+                    <svg class="w-7 h-7 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="remtierGradFooter" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00E5FF"/>
+                                <stop offset="100%" stop-color="#7C4DFF"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M26 36C32.6274 36 38 30.6274 38 24C38 17.3726 32.6274 12 26 12" stroke="url(#remtierGradFooter)" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+                        <path d="M6 34H13V26H20V18H27V11" stroke="url(#remtierGradFooter)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.5 25.5L17.5 28.5L20.5 31.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M29.5 25.5L32.5 28.5L29.5 31.5" stroke="#7C4DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26.2 24.5L23.8 32.5" stroke="url(#remtierGradFooter)" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="font-heading font-extrabold text-lg tracking-tight">
+                        <span class="text-white">rem</span><span class="text-gradient">tier</span><span class="text-slate-400 font-semibold text-xs">.com</span>
+                    </span>
+                </a>
+                <span class="hidden sm:inline text-white/15">|</span>
+                <p class="text-xs text-slate-500 text-center sm:text-left">&copy; 2026 Remtier (remtier.com). All rights reserved.</p>
+            </div>
+
+            <!-- Quick Navigation -->
+            <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-400">
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
+                <a href="#process" class="hover:text-white transition-colors">Process</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-brand-cyan transition-colors cursor-pointer" title="Master Admin Control Center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span>Admin</span>
+                </button>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- 9. MASTER ADMIN GATE & CONTROL CENTER OVERLAY             -->
+    <!-- ========================================================= -->
+    <div id="admin-overlay" class="fixed inset-0 z-[100] hidden bg-navy-950/95 backdrop-blur-xl overflow-y-auto">
+        <!-- Toast Notification -->
+        <div id="admin-toast" class="fixed bottom-5 right-5 z-[120] hidden px-4 py-3 rounded-xl bg-navy-900 border border-brand-cyan/40 text-sm font-medium text-white shadow-2xl flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan"></span>
+            <span id="admin-toast-text">Saved!</span>
+        </div>
+
+        <!-- STEP 1: FIREBASE AUTH LOGIN (Server-Verified via Firestore Rules) -->
+        <div id="admin-auth-view" class="min-h-screen flex items-center justify-center p-4">
+            <div class="glass-card rounded-2xl p-7 sm:p-8 w-full max-w-md relative">
+                <button type="button" class="close-admin-btn absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Admin Portal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <div class="mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/25 text-[11px] font-semibold text-brand-cyan mb-3">
+                        Step 1 of 2 • Identity Verification
+                    </span>
+                    <h2 class="font-heading font-bold text-2xl text-white">Master Admin Sign In</h2>
+                    <p class="mt-1 text-xs text-slate-400">Sign in with your authorized administrator account.</p>
+                </div>
+
+                <!-- Auth Error Banner -->
+                <div id="auth-error-box" class="hidden mb-5 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-medium"></div>
+
+                <!-- Google Sign-In Button -->
+                <button id="google-signin-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-navy-950 hover:bg-slate-100 font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Sign in with Google</span>
+                </button>
+
+                <div class="my-5 flex items-center gap-3">
+                    <div class="h-px flex-1 bg-white/10"></div>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500">or Email &amp; Password</span>
+                    <div class="h-px flex-1 bg-white/10"></div>
+                </div>
+
+                <!-- Email & Password Form -->
+                <form id="admin-email-login-form" class="space-y-4">
+                    <div>
+                        <label for="admin-login-email" class="block text-xs font-medium text-slate-300 mb-1.5">Admin Email</label>
+                        <input type="email" id="admin-login-email" required placeholder="admin@example.com" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <div>
+                        <label for="admin-login-password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                        <input type="password" id="admin-login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
+                        Continue to Security Check
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 2A: FIRST-TIME SECURITY PIN SETUP (When admin_config/security does not exist) -->
+        <div id="admin-pin-setup-view" class="hidden min-h-screen flex items-center justify-center p-4">
+            <div class="glass-card rounded-2xl p-7 sm:p-8 w-full max-w-md relative">
+                <button type="button" class="close-admin-btn absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Admin Portal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <div class="mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-400 mb-3">
+                        First-Time Security Setup
+                    </span>
+                    <h2 class="font-heading font-bold text-2xl text-white">Create Your Admin PIN</h2>
+                    <p class="mt-1 text-xs text-slate-400">Set a 4-digit PIN. It is hashed with SHA-256 and stored securely in Firestore—never in source code.</p>
+                </div>
+
+                <div id="pin-setup-error" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-medium"></div>
+
+                <form id="admin-pin-setup-form" class="space-y-4">
+                    <div>
+                        <label for="setup-pin-1" class="block text-xs font-medium text-slate-300 mb-1.5">New 4-Digit PIN</label>
+                        <input type="password" id="setup-pin-1" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" class="w-full px-4 py-3 text-center tracking-[0.6em] font-heading font-bold text-lg text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <div>
+                        <label for="setup-pin-2" class="block text-xs font-medium text-slate-300 mb-1.5">Confirm 4-Digit PIN</label>
+                        <input type="password" id="setup-pin-2" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" class="w-full px-4 py-3 text-center tracking-[0.6em] font-heading font-bold text-lg text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
+                        Save PIN &amp; Unlock Control Center
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 2B: FIRESTORE-BACKED SHA-256 PIN VERIFICATION -->
+        <div id="admin-pin-view" class="hidden min-h-screen flex items-center justify-center p-4">
+            <div id="pin-card" class="glass-card rounded-2xl p-7 sm:p-8 w-full max-w-sm text-center relative">
+                <button type="button" class="close-admin-btn absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Admin Portal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-cyan/10 border border-brand-cyan/25 flex items-center justify-center text-brand-cyan mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-400 mb-2">
+                    Step 2 of 2 • Account Verified
+                </span>
+                <h2 class="font-heading font-bold text-xl text-white">Enter Security PIN</h2>
+                <p class="mt-1 text-xs text-slate-400">Enter your 4-digit PIN to unlock the Control Center</p>
+
+                <!-- PIN Dots -->
+                <div class="mt-6 flex items-center justify-center gap-3" id="pin-dots">
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/25 bg-transparent transition-all"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/25 bg-transparent transition-all"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/25 bg-transparent transition-all"></span>
+                    <span class="pin-dot w-3.5 h-3.5 rounded-full border border-white/25 bg-transparent transition-all"></span>
+                </div>
+
+                <p id="pin-error" class="mt-3 text-xs text-rose-400 h-4"></p>
+
+                <!-- Numeric Keypad -->
+                <div class="mt-4 grid grid-cols-3 gap-2.5">
+                    <button type="button" data-pin="1" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">1</button>
+                    <button type="button" data-pin="2" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">2</button>
+                    <button type="button" data-pin="3" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">3</button>
+                    <button type="button" data-pin="4" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">4</button>
+                    <button type="button" data-pin="5" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">5</button>
+                    <button type="button" data-pin="6" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">6</button>
+                    <button type="button" data-pin="7" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">7</button>
+                    <button type="button" data-pin="8" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">8</button>
+                    <button type="button" data-pin="9" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">9</button>
+                    <button type="button" id="pin-clear" class="py-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer">Clear</button>
+                    <button type="button" data-pin="0" class="pin-key py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-heading font-bold text-lg text-white transition-colors cursor-pointer">0</button>
+                    <button type="button" id="pin-back" class="py-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer">⌫</button>
+                </div>
+
+                <button id="pin-signout-btn" type="button" class="mt-5 text-xs text-slate-400 hover:text-rose-300 transition-colors cursor-pointer">
+                    Sign out &amp; switch account
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 3: MASTER ADMIN CONTROL CENTER DASHBOARD -->
+        <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col">
+            <!-- Dashboard Top Bar -->
+            <div class="sticky top-0 z-20 bg-navy-900/95 backdrop-blur-lg border-b border-white/10 px-4 sm:px-6 lg:px-8 py-3.5">
+                <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="font-heading font-extrabold text-lg text-white">rem<span class="text-gradient">tier</span> <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Admin</span></span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Live Firebase
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span id="admin-user-email" class="hidden sm:inline text-xs text-slate-300 font-medium"></span>
+                        <button type="button" class="close-admin-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition-colors cursor-pointer">
+                            View Live Site
+                        </button>
+                        <button id="admin-signout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 transition-colors cursor-pointer">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Main Content -->
+            <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+                <!-- Tabs -->
+                <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4 mb-8">
+                    <button type="button" data-admin-tab="pricing" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 transition-colors cursor-pointer">
+                        Live Pricing Editor
+                    </button>
+                    <button type="button" data-admin-tab="inquiries" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white bg-white/[0.03] border border-white/10 transition-colors cursor-pointer flex items-center gap-2">
+                        <span>Client Inquiries</span>
+                        <span id="inquiries-count-badge" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-purple/25 text-brand-cyan">0</span>
+                    </button>
+                    <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white bg-white/[0.03] border border-white/10 transition-colors cursor-pointer">
+                        Site &amp; Contact Settings
+                    </button>
+                </div>
+
+                <!-- TAB 1: LIVE PRICING EDITOR -->
+                <div id="tab-pricing" class="admin-tab-panel space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-white">Packages &amp; Currency Pricing</h3>
+                            <p class="text-xs text-slate-400 mt-1">Edit base USD prices and features. All 8 currencies (USD, AED, EUR, GBP, INR, SAR, CAD, AUD) recalculate automatically.</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button id="reset-pricing-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition-colors cursor-pointer">
+                                Reset to Defaults
+                            </button>
+                            <button id="save-pricing-btn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-navy-950 btn-gradient cursor-pointer">
+                                Save &amp; Publish to Live Site
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3 Package Editor Cards -->
+                    <div id="admin-packages-editor" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Budget Tier Thresholds Editor -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h4 class="font-heading font-bold text-base text-white">Contact Form Budget Tier Thresholds (Base USD)</h4>
+                        <p class="text-xs text-slate-400 mt-1">Customize the 4 USD thresholds used to generate the Estimated Budget dropdown across all 8 currencies.</p>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Tier 1 Max (Under $X)</label>
+                                <input type="number" id="tier-t1" min="50" step="50" class="w-full px-3.5 py-2.5 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Tier 2 Max ($T1 – $X)</label>
+                                <input type="number" id="tier-t2" min="100" step="50" class="w-full px-3.5 py-2.5 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Tier 3 Max ($T2 – $X)</label>
+                                <input type="number" id="tier-t3" min="200" step="100" class="w-full px-3.5 py-2.5 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Tier 4 Plus ($X+)</label>
+                                <input type="number" id="tier-t4" min="300" step="100" class="w-full px-3.5 py-2.5 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CLIENT INQUIRIES INBOX -->
+                <div id="tab-inquiries" class="admin-tab-panel hidden space-y-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-white">Client Inquiries Inbox</h3>
+                        <p class="text-xs text-slate-400 mt-1">All leads submitted through your contact form appear here in real time.</p>
+                    </div>
+                    <div id="inquiries-list" class="space-y-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: SITE & CONTACT SETTINGS -->
+                <div id="tab-settings" class="admin-tab-panel hidden max-w-xl space-y-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-white">Site &amp; Contact Settings</h3>
+                        <p class="text-xs text-slate-400 mt-1">Update your public contact email, WhatsApp number, and Admin PIN. Changes reflect live across the website.</p>
+                    </div>
+                    <form id="admin-contact-settings-form" class="glass-card rounded-2xl p-6 space-y-5">
+                        <div>
+                            <label for="setting-email" class="block text-xs font-medium text-slate-300 mb-1.5">Public Direct Email</label>
+                            <input type="email" id="setting-email" required class="w-full px-4 py-3 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                        </div>
+                        <div>
+                            <label for="setting-whatsapp" class="block text-xs font-medium text-slate-300 mb-1.5">WhatsApp Number (Country code + number, no + or spaces)</label>
+                            <input type="text" id="setting-whatsapp" required placeholder="971501234567" class="w-full px-4 py-3 text-sm text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                        </div>
+                        <button type="submit" class="px-5 py-3 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
+                            Save Contact Settings
+                        </button>
+                    </form>
+
+                    <!-- Security / Change Admin PIN -->
+                    <form id="admin-change-pin-form" class="glass-card rounded-2xl p-6 space-y-5">
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Security / Change Admin PIN</h4>
+                            <p class="text-xs text-slate-400 mt-1">Update your 4-digit Admin PIN. Stored as a SHA-256 hash in Firestore.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="change-pin-1" class="block text-xs font-medium text-slate-300 mb-1.5">New 4-Digit PIN</label>
+                                <input type="password" id="change-pin-1" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" class="w-full px-4 py-2.5 text-center tracking-[0.5em] font-heading font-bold text-base text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                            <div>
+                                <label for="change-pin-2" class="block text-xs font-medium text-slate-300 mb-1.5">Confirm New PIN</label>
+                                <input type="password" id="change-pin-2" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" class="w-full px-4 py-2.5 text-center tracking-[0.5em] font-heading font-bold text-base text-white rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                            </div>
+                        </div>
+                        <p id="change-pin-error" class="hidden text-xs text-rose-400"></p>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 transition-colors cursor-pointer">
+                            Update Admin PIN
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE APPLICATION & FIREBASE BACKEND LOGIC          -->
+    <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =============================================================
+        // LIVE FIREBASE CONFIGURATION (remtier-b7568)
+        // =============================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDAEibq86m5gNzvGbSjQFl3qxjO-5bptI4",
+            authDomain: "remtier-b7568.firebaseapp.com",
+            projectId: "remtier-b7568",
+            storageBucket: "remtier-b7568.firebasestorage.app",
+            messagingSenderId: "267965372373",
+            appId: "1:267965372373:web:d47a983d5de203bab6cf5c",
+            measurementId: "G-BTHPB6H8HR"
+        };
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // =============================================================
+        // SHA-256 HASHING HELPER (Web Crypto API)
+        // =============================================================
+        async function hashPinSha256(pin) {
+            const encoded = new TextEncoder().encode(String(pin));
+            const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        // =============================================================
+        // DEFAULT DATA & MULTI-CURRENCY ENGINE
+        // =============================================================
+        const CURRENCY_RATES = {
+            USD: { symbol: "$", prefix: true, rate: 1, roundTo: 10 },
+            AED: { symbol: "AED ", prefix: true, rate: 3.67, roundTo: 50 },
+            EUR: { symbol: "€", prefix: true, rate: 0.92, roundTo: 10 },
+            GBP: { symbol: "£", prefix: true, rate: 0.79, roundTo: 10 },
+            INR: { symbol: "₹", prefix: true, rate: 84, roundTo: 500 },
+            SAR: { symbol: "SAR ", prefix: true, rate: 3.75, roundTo: 50 },
+            CAD: { symbol: "C$", prefix: true, rate: 1.38, roundTo: 10 },
+            AUD: { symbol: "A$", prefix: true, rate: 1.52, roundTo: 10 }
+        };
+
+        const DEFAULT_PRICING_CONFIG = {
+            packages: [
+                {
+                    id: "starter",
+                    name: "Starter",
+                    tagline: "Landing Page / Portfolio",
+                    baseUsd: 350,
+                    deliveryTime: "3–5 days",
+                    projectType: "Landing Page",
+                    budgetIndex: 0,
+                    popular: false,
+                    features: [
+                        "1 custom-designed responsive page",
+                        "Contact form & WhatsApp/Email links",
+                        "Free SSL & core SEO setup",
+                        "Fast delivery (3–5 days)"
+                    ]
+                },
+                {
+                    id: "business",
+                    name: "Business Pro",
+                    tagline: "Multi-page business website",
+                    baseUsd: 850,
+                    deliveryTime: "7–10 days",
+                    projectType: "Business Website",
+                    budgetIndex: 1,
+                    popular: true,
+                    features: [
+                        "Up to 5 custom pages (Home, About, Services, etc.)",
+                        "Mobile-first UI & smooth animations",
+                        "Lead capture forms & analytics setup",
+                        "Domain, free SSL & launch support"
+                    ]
+                },
+                {
+                    id: "custom",
+                    name: "Custom Build",
+                    tagline: "E-Commerce / Web App / Custom Portal",
+                    baseUsd: 2000,
+                    deliveryTime: "2–4 weeks",
+                    projectType: "Custom Web App",
+                    budgetIndex: 2,
+                    popular: false,
+                    features: [
+                        "Full store or custom web app architecture",
+                        "Dashboards, auth & database integration",
+                        "Payment gateways & third-party APIs",
+                        "Priority post-launch support"
+                    ]
+                }
+            ],
+            budgetThresholds: [500, 1500, 3000, 3000]
+        };
+
+        const DEFAULT_CONTACT_SETTINGS = {
+            email: "info@remtier.com",
+            whatsapp: "1234567890"
+        };
+
+        // In-Memory Live State
+        let pricingState = JSON.parse(JSON.stringify(DEFAULT_PRICING_CONFIG));
+        let contactState = { ...DEFAULT_CONTACT_SETTINGS };
+        let inquiriesState = [];
+        let currentCurrency = "USD";
+        let currentAdminUser = null;
+        let storedPinHash = null;
+        let pinUnlocked = false;
+        let pinBuffer = "";
+
+        function formatConvertedAmount(usdAmount, currencyCode) {
+            const cfg = CURRENCY_RATES[currencyCode] || CURRENCY_RATES.USD;
+            const raw = Number(usdAmount) * cfg.rate;
+            const rounded = Math.max(cfg.roundTo, Math.round(raw / cfg.roundTo) * cfg.roundTo);
+            const locale = currencyCode === "INR" ? "en-IN" : "en-US";
+            return `${cfg.symbol}${rounded.toLocaleString(locale)}`;
+        }
+
+        function getBudgetLabels(currencyCode) {
+            const [t1, t2, t3, t4] = pricingState.budgetThresholds;
+            const f1 = formatConvertedAmount(t1, currencyCode);
+            const f2 = formatConvertedAmount(t2, currencyCode);
+            const f3 = formatConvertedAmount(t3, currencyCode);
+            const f4 = formatConvertedAmount(t4, currencyCode);
+            return [
+                `Under ${f1}`,
+                `${f1} – ${f2}`,
+                `${f2} – ${f3}`,
+                `${f4}+`,
+                "Not sure yet"
+            ];
+        }
+
+        function showAdminToast(msg) {
+            const toast = document.getElementById("admin-toast");
+            const text = document.getElementById("admin-toast-text");
+            text.textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 2800);
+        }
+
+        function copyTextSafe(text, onSuccess) {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                if (onSuccess) onSuccess();
+            } catch (err) {
+                console.error("Copy failed:", err);
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // =============================================================
+        // PUBLIC UI: MOBILE MENU, SCROLL REVEAL, PRICING & CONTACT
+        // =============================================================
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIconOpen = document.getElementById("menu-icon-open");
+        const menuIconClose = document.getElementById("menu-icon-close");
+
+        function toggleMobileMenu(forceClose = false) {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            const shouldOpen = forceClose ? false : isHidden;
+            mobileMenu.classList.toggle("hidden", !shouldOpen);
+            menuIconOpen.classList.toggle("hidden", shouldOpen);
+            menuIconClose.classList.toggle("hidden", !shouldOpen);
+            mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
+        }
+
+        mobileMenuBtn.addEventListener("click", () => toggleMobileMenu(false));
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+            link.addEventListener("click", () => toggleMobileMenu(true));
+        });
+
+        // Scroll-Reveal Intersection Observer
+        const revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.1 }
+            );
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add("visible"));
+        }
+
+        // Public Form & Currency Elements
+        const currencySelects = document.querySelectorAll(".currency-sync");
+        const formCurrencySelect = document.getElementById("form-currency");
+        const budgetSelect = document.getElementById("client-budget");
+        const projectTypeSelect = document.getElementById("project-type");
+        const contactFormCard = document.getElementById("contact-form-card");
+        const projectForm = document.getElementById("project-form");
+        const formSuccess = document.getElementById("form-success");
+
+        function applyContactSettings() {
+            const emailLink = document.getElementById("public-email-link");
+            const waLink = document.getElementById("public-whatsapp-link");
+            const settingEmail = document.getElementById("setting-email");
+            const settingWa = document.getElementById("setting-whatsapp");
+
+            const email = contactState.email || DEFAULT_CONTACT_SETTINGS.email;
+            const cleanWa = String(contactState.whatsapp || DEFAULT_CONTACT_SETTINGS.whatsapp).replace(/\D/g, "");
+
+            if (emailLink) {
+                emailLink.href = `mailto:${email}`;
+                emailLink.textContent = email;
+            }
+            if (waLink) {
+                waLink.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent("Hi Remtier, I'd like to discuss a website project.")}`;
+            }
+            if (settingEmail) settingEmail.value = email;
+            if (settingWa) settingWa.value = contactState.whatsapp || "";
+        }
+
+        function scrollAndPreselectForm(projectType, budgetIndex = null) {
+            if (formSuccess && !formSuccess.classList.contains("hidden")) {
+                formSuccess.classList.add("hidden");
+                projectForm.classList.remove("hidden");
+            }
+            if (projectType && projectTypeSelect) {
+                const match = Array.from(projectTypeSelect.options).find((o) => o.value === projectType);
+                if (match) projectTypeSelect.value = projectType;
+            }
+            if (budgetIndex !== null && budgetSelect && budgetSelect.options[budgetIndex]) {
+                budgetSelect.selectedIndex = budgetIndex;
+            }
+            const contactSection = document.getElementById("contact");
+            if (contactSection) contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (contactFormCard) {
+                contactFormCard.classList.remove("form-highlight");
+                void contactFormCard.offsetWidth;
+                contactFormCard.classList.add("form-highlight");
+            }
+        }
+
+        function renderPricingCards() {
+            const container = document.getElementById("pricing-cards-container");
+            if (!container) return;
+            container.innerHTML = "";
+
+            pricingState.packages.forEach((pkg) => {
+                const priceDisplay = formatConvertedAmount(pkg.baseUsd, currentCurrency);
+                const featuresHtml = (pkg.features || [])
+                    .map(
+                        (f) => `
+                        <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                            <svg class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>${escapeHtml(f)}</span>
+                        </li>`
+                    )
+                    .join("");
+
+                const innerContent = `
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-heading font-bold text-xl text-white">${escapeHtml(pkg.name)}</h3>
+                            ${pkg.popular ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">Most Popular</span>` : ""}
+                        </div>
+                        <p class="mt-1.5 text-sm text-slate-400">${escapeHtml(pkg.tagline)}</p>
+                        <div class="mt-6 flex items-baseline gap-1.5">
+                            <span class="text-xs font-medium text-slate-400">From</span>
+                            <span class="font-heading font-extrabold text-3xl sm:text-4xl text-white">${escapeHtml(priceDisplay)}</span>
+                        </div>
+                        <p class="mt-1 text-xs text-slate-500">Est. delivery: ${escapeHtml(pkg.deliveryTime)}</p>
+                        <ul class="mt-6 space-y-3 border-t border-white/[0.08] pt-6">
+                            ${featuresHtml}
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button type="button" data-pkg-type="${escapeHtml(pkg.projectType)}" data-pkg-budget="${pkg.budgetIndex ?? 1}" class="choose-pkg-btn w-full py-3 px-4 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                            pkg.popular
+                                ? "text-navy-950 btn-gradient"
+                                : "text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10"
+                        }">
+                            Choose ${escapeHtml(pkg.name)}
+                        </button>
+                    </div>
+                `;
+
+                const wrapper = document.createElement("div");
+                if (pkg.popular) {
+                    wrapper.className = "popular-card-wrap shadow-2xl shadow-brand-cyan/10";
+                    wrapper.innerHTML = `<div class="popular-card-inner p-6 sm:p-7 h-full flex flex-col justify-between">${innerContent}</div>`;
+                } else {
+                    wrapper.className = "glass-card glass-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between";
+                    wrapper.innerHTML = innerContent;
+                }
+                container.appendChild(wrapper);
+            });
+
+            container.querySelectorAll(".choose-pkg-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const type = btn.getAttribute("data-pkg-type");
+                    const bIdx = Number(btn.getAttribute("data-pkg-budget"));
+                    scrollAndPreselectForm(type, Number.isNaN(bIdx) ? null : bIdx);
+                });
+            });
+        }
+
+        function applyCurrency(currencyCode, preserveBudgetSelection = true) {
+            currentCurrency = CURRENCY_RATES[currencyCode] ? currencyCode : "USD";
+            currencySelects.forEach((sel) => {
+                if (sel.value !== currentCurrency) sel.value = currentCurrency;
+            });
+
+            const prevIndex = preserveBudgetSelection && budgetSelect.selectedIndex >= 0 ? budgetSelect.selectedIndex : 1;
+            const labels = getBudgetLabels(currentCurrency);
+            budgetSelect.innerHTML = labels
+                .map((label) => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`)
+                .join("");
+            budgetSelect.selectedIndex = Math.min(prevIndex, labels.length - 1);
+
+            renderPricingCards();
+        }
+
+        // Showcase "Request Something Like This" buttons
+        document.querySelectorAll(".showcase-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const type = btn.getAttribute("data-showcase-type");
+                scrollAndPreselectForm(type, null);
+            });
+        });
+
+        // Currency sync
+        currencySelects.forEach((sel) => {
+            sel.addEventListener("change", (e) => applyCurrency(e.target.value, true));
+        });
+
+        // One-Click Copy Email
+        const copyEmailBtn = document.getElementById("copy-email-btn");
+        const copyEmailText = document.getElementById("copy-email-text");
+        copyEmailBtn.addEventListener("click", () => {
+            copyTextSafe(contactState.email, () => {
+                copyEmailText.textContent = "Copied!";
+                copyEmailBtn.classList.add("text-emerald-300", "border-emerald-500/40");
+                setTimeout(() => {
+                    copyEmailText.textContent = "Copy Email";
+                    copyEmailBtn.classList.remove("text-emerald-300", "border-emerald-500/40");
+                }, 2200);
+            });
+        });
+
+        // Contact Form Submission (Saves directly to Firestore)
+        const nameInput = document.getElementById("client-name");
+        const emailInput = document.getElementById("client-email");
+        const messageInput = document.getElementById("client-message");
+        const errorName = document.getElementById("error-name");
+        const errorEmail = document.getElementById("error-email");
+        const resetFormBtn = document.getElementById("reset-form-btn");
+
+        function isValidEmail(val) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+
+        nameInput.addEventListener("input", () => {
+            errorName.classList.add("hidden");
+            nameInput.classList.remove("border-rose-400");
+        });
+        emailInput.addEventListener("input", () => {
+            errorEmail.classList.add("hidden");
+            emailInput.classList.remove("border-rose-400");
+        });
+
+        projectForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nameVal = nameInput.value.trim();
+            const emailVal = emailInput.value.trim();
+            const typeVal = projectTypeSelect.value;
+            const currencyVal = formCurrencySelect.value;
+            const budgetVal = budgetSelect.value;
+            const formattedBudget = `${budgetVal} (${currencyVal})`;
+            const messageVal = messageInput.value.trim() || "No additional details provided.";
+
+            let valid = true;
+            if (!nameVal) {
+                errorName.classList.remove("hidden");
+                nameInput.classList.add("border-rose-400");
+                valid = false;
+            }
+            if (!emailVal || !isValidEmail(emailVal)) {
+                errorEmail.classList.remove("hidden");
+                emailInput.classList.add("border-rose-400");
+                valid = false;
+            }
+            if (!valid) return;
+
+            const inquiryRecord = {
+                name: nameVal,
+                email: emailVal,
+                projectType: typeVal,
+                currency: currencyVal,
+                budget: formattedBudget,
+                message: messageVal,
+                status: "New",
+                createdAt: Date.now()
+            };
+
+            try {
+                await addDoc(collection(db, "inquiries"), inquiryRecord);
+            } catch (err) {
+                console.error("Failed to save inquiry to Firestore:", err);
+            }
+
+            // Populate confirmation summary
+            document.getElementById("summary-name").textContent = nameVal;
+            document.getElementById("summary-type").textContent = typeVal;
+            document.getElementById("summary-budget").textContent = formattedBudget;
+            document.getElementById("summary-email").textContent = emailVal;
+            document.getElementById("summary-message").textContent = messageVal;
+
+            const plainTextBody =
+                `Hi Remtier,\n\n` +
+                `Name: ${nameVal}\n` +
+                `Email: ${emailVal}\n` +
+                `Project Type: ${typeVal}\n` +
+                `Estimated Budget: ${formattedBudget}\n\n` +
+                `Project Details:\n${messageVal}`;
+
+            const subject = encodeURIComponent(`Website Inquiry (${typeVal}) — ${nameVal}`);
+            const cleanWa = String(contactState.whatsapp || "").replace(/\D/g, "");
+            document.getElementById("mailto-btn").href = `mailto:${contactState.email}?subject=${subject}&body=${encodeURIComponent(plainTextBody)}`;
+            document.getElementById("whatsapp-submit-btn").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(plainTextBody)}`;
+
+            projectForm.classList.add("hidden");
+            formSuccess.classList.remove("hidden");
+        });
+
+        resetFormBtn.addEventListener("click", () => {
+            const cur = formCurrencySelect.value;
+            projectForm.reset();
+            applyCurrency(cur, false);
+            formSuccess.classList.add("hidden");
+            projectForm.classList.remove("hidden");
+        });
+
+        // =============================================================
+        // FIRESTORE REAL-TIME LISTENERS (settings/site)
+        // =============================================================
+        onSnapshot(
+            doc(db, "settings", "site"),
+            (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (Array.isArray(data.packages) && data.packages.length) {
+                        pricingState.packages = data.packages;
+                    }
+                    if (Array.isArray(data.budgetThresholds) && data.budgetThresholds.length === 4) {
+                        pricingState.budgetThresholds = data.budgetThresholds;
+                    }
+                    if (data.email) contactState.email = data.email;
+                    if (data.whatsapp) contactState.whatsapp = data.whatsapp;
+
+                    applyContactSettings();
+                    applyCurrency(currentCurrency, true);
+                    renderAdminPricingEditor();
+                }
+            },
+            (err) => console.warn("Site settings listener error:", err.message)
+        );
+
+        let inquiriesUnsub = null;
+        function startInquiriesListener() {
+            if (inquiriesUnsub) return;
+            inquiriesUnsub = onSnapshot(
+                collection(db, "inquiries"),
+                (snapshot) => {
+                    inquiriesState = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    inquiriesState.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderInquiriesList();
+                },
+                (err) => console.warn("Inquiries listener error:", err.message)
+            );
+        }
+
+        // =============================================================
+        // MASTER ADMIN PORTAL (ZERO-SECRET AUTH + FIRESTORE SHA-256 PIN)
+        // =============================================================
+        const adminOverlay = document.getElementById("admin-overlay");
+        const adminAuthView = document.getElementById("admin-auth-view");
+        const adminPinSetupView = document.getElementById("admin-pin-setup-view");
+        const adminPinView = document.getElementById("admin-pin-view");
+        const adminDashboardView = document.getElementById("admin-dashboard-view");
+        const pinCard = document.getElementById("pin-card");
+        const pinDots = document.querySelectorAll(".pin-dot");
+        const pinError = document.getElementById("pin-error");
+        const authErrorBox = document.getElementById("auth-error-box");
+
+        function hideAllAdminViews() {
+            adminAuthView.classList.add("hidden");
+            adminPinSetupView.classList.add("hidden");
+            adminPinView.classList.add("hidden");
+            adminDashboardView.classList.add("hidden");
+        }
+
+        function showAuthError(msg) {
+            authErrorBox.textContent = msg;
+            authErrorBox.classList.remove("hidden");
+        }
+
+        function clearAuthError() {
+            authErrorBox.textContent = "";
+            authErrorBox.classList.add("hidden");
+        }
+
+        async function openAdminPortal() {
+            adminOverlay.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            await evaluateAdminAccess();
+        }
+
+        function closeAdminPortal() {
+            adminOverlay.classList.add("hidden");
+            document.body.style.overflow = "";
+            if (window.location.hash === "#admin") {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+        }
+
+        // Server-side admin check: attempt to read admin_config/security
+        async function evaluateAdminAccess() {
+            hideAllAdminViews();
+
+            if (!currentAdminUser) {
+                adminAuthView.classList.remove("hidden");
+                return;
+            }
+
+            if (pinUnlocked) {
+                document.getElementById("admin-user-email").textContent = currentAdminUser;
+                adminDashboardView.classList.remove("hidden");
+                renderAdminPricingEditor();
+                renderInquiriesList();
+                applyContactSettings();
+                startInquiriesListener();
+                return;
+            }
+
+            try {
+                const secSnap = await getDoc(doc(db, "admin_config", "security"));
+                if (secSnap.exists() && secSnap.data().pinHash) {
+                    storedPinHash = secSnap.data().pinHash;
+                    pinBuffer = "";
+                    updatePinDots();
+                    pinError.textContent = "";
+                    adminPinView.classList.remove("hidden");
+                } else {
+                    storedPinHash = null;
+                    document.getElementById("pin-setup-error").classList.add("hidden");
+                    document.getElementById("admin-pin-setup-form").reset();
+                    adminPinSetupView.classList.remove("hidden");
+                }
+            } catch (err) {
+                // Firestore Security Rules rejected this account
+                await signOut(auth);
+                currentAdminUser = null;
+                storedPinHash = null;
+                pinUnlocked = false;
+                adminAuthView.classList.remove("hidden");
+                showAuthError("Access Denied: This account is not authorized as an administrator.");
+            }
+        }
+
+        document.getElementById("open-admin-btn").addEventListener("click", openAdminPortal);
+        document.querySelectorAll(".close-admin-btn").forEach((btn) => btn.addEventListener("click", closeAdminPortal));
+
+        if (window.location.hash === "#admin") {
+            openAdminPortal();
+        }
+        window.addEventListener("hashchange", () => {
+            if (window.location.hash === "#admin") openAdminPortal();
+        });
+
+        // Auth State Listener
+        onAuthStateChanged(auth, async (user) => {
+            if (user && user.email) {
+                currentAdminUser = user.email;
+                if (!adminOverlay.classList.contains("hidden")) {
+                    await evaluateAdminAccess();
+                }
+            } else {
+                currentAdminUser = null;
+                storedPinHash = null;
+                pinUnlocked = false;
+            }
+        });
+
+        // Step 1: Google & Email/Password Sign-In
+        document.getElementById("google-signin-btn").addEventListener("click", async () => {
+            clearAuthError();
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                currentAdminUser = result.user?.email || null;
+                await evaluateAdminAccess();
+            } catch (err) {
+                showAuthError(err.message || "Google sign-in failed.");
+            }
+        });
+
+        document.getElementById("admin-email-login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAuthError();
+            const email = document.getElementById("admin-login-email").value.trim();
+            const password = document.getElementById("admin-login-password").value;
+            try {
+                const result = await signInWithEmailAndPassword(auth, email, password);
+                currentAdminUser = result.user?.email || null;
+                await evaluateAdminAccess();
+            } catch (err) {
+                showAuthError(err.message || "Invalid email or password.");
+            }
+        });
+
+        // Step 2A: First-Time PIN Setup Form
+        document.getElementById("admin-pin-setup-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById("pin-setup-error");
+            const p1 = document.getElementById("setup-pin-1").value.trim();
+            const p2 = document.getElementById("setup-pin-2").value.trim();
+
+            if (!/^\d{4}$/.test(p1)) {
+                errBox.textContent = "PIN must be exactly 4 digits.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (p1 !== p2) {
+                errBox.textContent = "PINs do not match. Please try again.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            try {
+                const pinHash = await hashPinSha256(p1);
+                await setDoc(doc(db, "admin_config", "security"), {
+                    pinHash,
+                    updatedAt: Date.now()
+                });
+                storedPinHash = pinHash;
+                pinUnlocked = true;
+                await evaluateAdminAccess();
+                showAdminToast("Admin PIN saved securely!");
+            } catch (err) {
+                errBox.textContent = "Failed to save PIN: " + err.message;
+                errBox.classList.remove("hidden");
+            }
+        });
+
+        // Step 2B: PIN Keypad Logic (SHA-256 Comparison)
+        function updatePinDots() {
+            pinDots.forEach((dot, idx) => {
+                if (idx < pinBuffer.length) {
+                    dot.classList.add("bg-brand-cyan", "border-brand-cyan", "scale-110");
+                    dot.classList.remove("bg-transparent", "border-white/25");
+                } else {
+                    dot.classList.remove("bg-brand-cyan", "border-brand-cyan", "scale-110");
+                    dot.classList.add("bg-transparent", "border-white/25");
+                }
+            });
+        }
+
+        async function handlePinDigit(digit) {
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += digit;
+            pinError.textContent = "";
+            updatePinDots();
+
+            if (pinBuffer.length === 4) {
+                const enteredHash = await hashPinSha256(pinBuffer);
+                if (storedPinHash && enteredHash === storedPinHash) {
+                    pinUnlocked = true;
+                    setTimeout(() => evaluateAdminAccess(), 160);
+                } else {
+                    pinError.textContent = "Incorrect PIN. Try again.";
+                    pinCard.classList.remove("pin-shake");
+                    void pinCard.offsetWidth;
+                    pinCard.classList.add("pin-shake");
+                    setTimeout(() => {
+                        pinBuffer = "";
+                        updatePinDots();
+                    }, 450);
+                }
+            }
+        }
+
+        document.querySelectorAll(".pin-key").forEach((btn) => {
+            btn.addEventListener("click", () => handlePinDigit(btn.getAttribute("data-pin")));
+        });
+        document.getElementById("pin-clear").addEventListener("click", () => {
+            pinBuffer = "";
+            pinError.textContent = "";
+            updatePinDots();
+        });
+        document.getElementById("pin-back").addEventListener("click", () => {
+            pinBuffer = pinBuffer.slice(0, -1);
+            pinError.textContent = "";
+            updatePinDots();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (adminOverlay.classList.contains("hidden") || adminPinView.classList.contains("hidden")) return;
+            if (e.key >= "0" && e.key <= "9") handlePinDigit(e.key);
+            if (e.key === "Backspace") {
+                pinBuffer = pinBuffer.slice(0, -1);
+                updatePinDots();
+            }
+        });
+
+        async function performAdminSignOut() {
+            await signOut(auth);
+            if (inquiriesUnsub) {
+                inquiriesUnsub();
+                inquiriesUnsub = null;
+            }
+            currentAdminUser = null;
+            storedPinHash = null;
+            pinUnlocked = false;
+            closeAdminPortal();
+        }
+
+        document.getElementById("admin-signout-btn").addEventListener("click", performAdminSignOut);
+        document.getElementById("pin-signout-btn").addEventListener("click", async () => {
+            await signOut(auth);
+            currentAdminUser = null;
+            storedPinHash = null;
+            pinUnlocked = false;
+            await evaluateAdminAccess();
+        });
+
+        // Dashboard Tabs
+        document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = btn.getAttribute("data-admin-tab");
+                document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+                    b.classList.remove("bg-brand-cyan/15", "text-brand-cyan", "border-brand-cyan/30");
+                    b.classList.add("text-slate-400", "bg-white/[0.03]", "border-white/10");
+                });
+                btn.classList.add("bg-brand-cyan/15", "text-brand-cyan", "border-brand-cyan/30");
+                btn.classList.remove("text-slate-400", "bg-white/[0.03]", "border-white/10");
+
+                document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.add("hidden"));
+                document.getElementById(`tab-${target}`).classList.remove("hidden");
+            });
+        });
+
+        // TAB 1: Render & Save Pricing Editor
+        function renderAdminPricingEditor() {
+            const container = document.getElementById("admin-packages-editor");
+            if (!container) return;
+            container.innerHTML = "";
+
+            pricingState.packages.forEach((pkg, idx) => {
+                const card = document.createElement("div");
+                card.className = "glass-card rounded-2xl p-5 space-y-3.5";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan">Package ${idx + 1}</span>
+                        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input type="checkbox" class="pkg-popular accent-brand-cyan" data-idx="${idx}" ${pkg.popular ? "checked" : ""}>
+                            <span>Popular Badge</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Package Name</label>
+                        <input type="text" class="pkg-name w-full px-3 py-2 text-sm text-white rounded-lg bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan" data-idx="${idx}" value="${escapeHtml(pkg.name)}">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Tagline</label>
+                        <input type="text" class="pkg-tagline w-full px-3 py-2 text-sm text-white rounded-lg bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan" data-idx="${idx}" value="${escapeHtml(pkg.tagline)}">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Base USD ($)</label>
+                            <input type="number" min="50" step="10" class="pkg-usd w-full px-3 py-2 text-sm text-white rounded-lg bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan" data-idx="${idx}" value="${pkg.baseUsd}">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Delivery Time</label>
+                            <input type="text" class="pkg-delivery w-full px-3 py-2 text-sm text-white rounded-lg bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan" data-idx="${idx}" value="${escapeHtml(pkg.deliveryTime)}">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Features (one per line)</label>
+                        <textarea rows="4" class="pkg-features w-full px-3 py-2 text-xs text-white rounded-lg bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan" data-idx="${idx}">${escapeHtml(pkg.features.join("\n"))}</textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById("tier-t1").value = pricingState.budgetThresholds[0];
+            document.getElementById("tier-t2").value = pricingState.budgetThresholds[1];
+            document.getElementById("tier-t3").value = pricingState.budgetThresholds[2];
+            document.getElementById("tier-t4").value = pricingState.budgetThresholds[3];
+        }
+
+        document.getElementById("save-pricing-btn").addEventListener("click", async () => {
+            const updatedPackages = pricingState.packages.map((pkg, idx) => {
+                const name = document.querySelector(`.pkg-name[data-idx="${idx}"]`).value.trim() || pkg.name;
+                const tagline = document.querySelector(`.pkg-tagline[data-idx="${idx}"]`).value.trim() || pkg.tagline;
+                const baseUsd = Math.max(10, Number(document.querySelector(`.pkg-usd[data-idx="${idx}"]`).value) || pkg.baseUsd);
+                const deliveryTime = document.querySelector(`.pkg-delivery[data-idx="${idx}"]`).value.trim() || pkg.deliveryTime;
+                const popular = document.querySelector(`.pkg-popular[data-idx="${idx}"]`).checked;
+                const features = document.querySelector(`.pkg-features[data-idx="${idx}"]`).value
+                    .split("\n")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                return { ...pkg, name, tagline, baseUsd, deliveryTime, popular, features };
+            });
+
+            const updatedThresholds = [
+                Math.max(50, Number(document.getElementById("tier-t1").value) || 500),
+                Math.max(100, Number(document.getElementById("tier-t2").value) || 1500),
+                Math.max(200, Number(document.getElementById("tier-t3").value) || 3000),
+                Math.max(300, Number(document.getElementById("tier-t4").value) || 3000)
+            ];
+
+            pricingState = { packages: updatedPackages, budgetThresholds: updatedThresholds };
+            applyCurrency(currentCurrency, true);
+
+            try {
+                await setDoc(doc(db, "settings", "site"), pricingState, { merge: true });
+                showAdminToast("Published live to Firestore!");
+            } catch (err) {
+                showAdminToast("Error saving to Firestore: " + err.message);
+            }
+        });
+
+        document.getElementById("reset-pricing-btn").addEventListener("click", async () => {
+            pricingState = JSON.parse(JSON.stringify(DEFAULT_PRICING_CONFIG));
+            applyCurrency(currentCurrency, true);
+            renderAdminPricingEditor();
+            try {
+                await setDoc(doc(db, "settings", "site"), pricingState, { merge: true });
+                showAdminToast("Reset to defaults & published!");
+            } catch (err) {
+                showAdminToast("Reset failed: " + err.message);
+            }
+        });
+
+        // TAB 2: Client Inquiries Inbox
+        function renderInquiriesList() {
+            const list = document.getElementById("inquiries-list");
+            const badge = document.getElementById("inquiries-count-badge");
+            if (!list || !badge) return;
+
+            badge.textContent = String(inquiriesState.length);
+
+            if (inquiriesState.length === 0) {
+                list.innerHTML = `
+                    <div class="glass-card rounded-2xl p-10 text-center">
+                        <p class="text-sm text-slate-400">No client inquiries yet. Submissions from your contact form will appear here automatically.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = "";
+            inquiriesState.forEach((item) => {
+                const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString() : "Just now";
+                const statusColors = {
+                    New: "bg-brand-cyan/15 text-brand-cyan border-brand-cyan/30",
+                    Contacted: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                    Closed: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                };
+                const stClass = statusColors[item.status] || statusColors.New;
+
+                const row = document.createElement("div");
+                row.className = "glass-card rounded-2xl p-5 space-y-3";
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h4 class="font-heading font-bold text-base text-white">${escapeHtml(item.name)}</h4>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${stClass}">${escapeHtml(item.status || "New")}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">${escapeHtml(item.email)} • ${dateStr}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select data-inq-id="${item.id}" class="inq-status-select px-2.5 py-1.5 text-xs text-white rounded-lg bg-navy-950 border border-white/15 focus:outline-none focus:border-brand-cyan cursor-pointer">
+                                <option value="New" ${item.status === "New" ? "selected" : ""}>New</option>
+                                <option value="Contacted" ${item.status === "Contacted" ? "selected" : ""}>Contacted</option>
+                                <option value="Closed" ${item.status === "Closed" ? "selected" : ""}>Closed</option>
+                            </select>
+                            <button type="button" data-del-id="${item.id}" class="inq-del-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 cursor-pointer">Delete</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-slate-200">${escapeHtml(item.projectType)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-cyan/10 text-brand-cyan font-medium">${escapeHtml(item.budget)}</span>
+                    </div>
+                    <p class="text-sm text-slate-300 whitespace-pre-line bg-navy-950/60 p-3.5 rounded-xl border border-white/[0.06]">${escapeHtml(item.message)}</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" data-copy-email="${escapeHtml(item.email)}" class="inq-copy-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 cursor-pointer">Copy Email</button>
+                        <a href="mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent("Re: Your Remtier Website Inquiry")}" class="px-3 py-1.5 rounded-lg text-xs font-medium text-brand-cyan bg-brand-cyan/10 hover:bg-brand-cyan/20 border border-brand-cyan/25">Reply via Email</a>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            list.querySelectorAll(".inq-status-select").forEach((sel) => {
+                sel.addEventListener("change", async (e) => {
+                    const id = e.target.getAttribute("data-inq-id");
+                    const newStatus = e.target.value;
+                    if (db) {
+                        try {
+                            await updateDoc(doc(db, "inquiries", id), { status: newStatus });
+                            showAdminToast(`Status updated to ${newStatus}`);
+                        } catch (err) {
+                            showAdminToast("Update failed: " + err.message);
+                        }
+                    } else {
+                        const found = inquiriesState.find((i) => i.id === id);
+                        if (found) found.status = newStatus;
+                        renderInquiriesList();
+                        showAdminToast(`Status updated to ${newStatus}`);
+                    }
+                });
+            });
+
+            list.querySelectorAll(".inq-del-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-del-id");
+                    if (db) {
+                        try {
+                            await deleteDoc(doc(db, "inquiries", id));
+                            showAdminToast("Inquiry deleted");
+                        } catch (err) {
+                            showAdminToast("Delete failed: " + err.message);
+                        }
+                    } else {
+                        inquiriesState = inquiriesState.filter((i) => i.id !== id);
+                        renderInquiriesList();
+                        showAdminToast("Inquiry deleted");
+                    }
+                });
+            });
+
+            list.querySelectorAll(".inq-copy-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    copyTextSafe(btn.getAttribute("data-copy-email"), () => showAdminToast("Client email copied!"));
+                });
+            });
+        }
+
+        // TAB 3: Site & Contact Settings
+        document.getElementById("admin-contact-settings-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const newEmail = document.getElementById("setting-email").value.trim();
+            const newWa = document.getElementById("setting-whatsapp").value.trim();
+            if (!newEmail) return;
+
+            contactState = { email: newEmail, whatsapp: newWa };
+            applyContactSettings();
+
+            try {
+                await setDoc(doc(db, "settings", "site"), contactState, { merge: true });
+                showAdminToast("Contact settings published live!");
+            } catch (err) {
+                showAdminToast("Save failed: " + err.message);
+            }
+        });
+
+        // TAB 3: Change Admin PIN (SHA-256)
+        document.getElementById("admin-change-pin-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("change-pin-error");
+            const p1 = document.getElementById("change-pin-1").value.trim();
+            const p2 = document.getElementById("change-pin-2").value.trim();
+
+            if (!/^\d{4}$/.test(p1)) {
+                errEl.textContent = "PIN must be exactly 4 digits.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            if (p1 !== p2) {
+                errEl.textContent = "PINs do not match.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            errEl.classList.add("hidden");
+            try {
+                const pinHash = await hashPinSha256(p1);
+                await setDoc(doc(db, "admin_config", "security"), {
+                    pinHash,
+                    updatedAt: Date.now()
+                });
+                storedPinHash = pinHash;
+                e.target.reset();
+                showAdminToast("Admin PIN updated securely!");
+            } catch (err) {
+                errEl.textContent = "Update failed: " + err.message;
+                errEl.classList.remove("hidden");
+            }
+        });
+
+        // Initialize Page
+        applyContactSettings();
+        applyCurrency("USD", false);
+    </script>
+</body>
+</html>
