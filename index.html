@@ -171,7 +171,55 @@
                 </nav>
 
                 <!-- Desktop CTA & Mobile Menu Button -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Guest Login Button (Hidden when logged in) -->
+                    <button id="nav-login-btn" type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 rounded-xl transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                        <span>Login</span>
+                    </button>
+
+                    <!-- Logged-In User Profile Pill & Dropdown (Hidden when logged out) -->
+                    <div id="nav-user-menu" class="hidden relative">
+                        <button id="nav-user-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 transition-colors cursor-pointer">
+                            <span id="nav-user-avatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-cyan to-brand-purple text-navy-950 font-heading font-extrabold text-xs flex items-center justify-center uppercase">U</span>
+                            <span id="nav-user-name" class="hidden sm:inline text-xs font-semibold text-white max-w-[110px] truncate">User</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="nav-user-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl glass-card shadow-2xl shadow-black/60 border border-white/15 p-2 z-50">
+                            <div class="px-3 py-2.5 border-b border-white/[0.08]">
+                                <p id="dropdown-user-name" class="text-sm font-semibold text-white truncate">User</p>
+                                <p id="dropdown-user-email" class="text-[11px] text-slate-400 truncate">user@example.com</p>
+                                <span class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    Preferences Synced
+                                </span>
+                            </div>
+
+                            <div class="pt-1.5 space-y-1">
+                                <!-- Hidden Admin Panel Button (Revealed ONLY for verified Admin) -->
+                                <button id="dropdown-admin-btn" type="button" class="hidden w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-navy-950 btn-gradient shadow-lg shadow-brand-cyan/20 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    <span>Admin Panel</span>
+                                </button>
+
+                                <button id="dropdown-signout-btn" type="button" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                    </svg>
+                                    <span>Sign Out</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-navy-950 rounded-xl btn-gradient">
                         Start a Project
                     </a>
@@ -195,7 +243,13 @@
             <a href="#process" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Process</a>
             <a href="#pricing" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Pricing</a>
             <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Contact</a>
-            <div class="pt-2">
+            <div class="pt-2 space-y-2">
+                <button id="mobile-login-btn" type="button" class="w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 rounded-xl transition-colors cursor-pointer">
+                    Login / Sign Up
+                </button>
+                <button id="mobile-admin-btn" type="button" class="hidden w-full text-center px-4 py-2.5 text-sm font-semibold text-navy-950 rounded-xl btn-gradient cursor-pointer">
+                    Admin Panel
+                </button>
                 <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3 text-sm font-semibold text-navy-950 rounded-xl btn-gradient">
                     Start a Project
                 </a>
@@ -945,18 +999,79 @@
                 <a href="#process" class="hover:text-white transition-colors">Process</a>
                 <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
                 <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-brand-cyan transition-colors cursor-pointer" title="Master Admin Control Center">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                    <span>Admin</span>
-                </button>
             </nav>
         </div>
     </footer>
 
+    <!-- Global Site Toast Notification -->
+    <div id="site-toast" class="fixed bottom-5 right-5 z-[130] hidden px-4 py-3 rounded-xl bg-navy-900/95 backdrop-blur-lg border border-brand-cyan/40 text-sm font-medium text-white shadow-2xl flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-brand-cyan shrink-0"></span>
+        <span id="site-toast-text">Preferences loaded!</span>
+    </div>
+
     <!-- ========================================================= -->
-    <!-- 9. MASTER ADMIN GATE & CONTROL CENTER OVERLAY             -->
+    <!-- 9. PUBLIC USER AUTH MODAL (LOG IN / SIGN UP)              -->
+    <!-- ========================================================= -->
+    <div id="user-auth-modal" class="fixed inset-0 z-[90] hidden bg-navy-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 w-full max-w-md relative border border-white/15 shadow-2xl">
+            <button id="close-auth-modal-btn" type="button" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Login Modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="mb-6">
+                <h2 class="font-heading font-bold text-2xl text-white">Welcome to Remtier</h2>
+                <p class="mt-1 text-xs text-slate-400">Sign in to save your preferred currency, project selections, and inquiry drafts automatically.</p>
+            </div>
+
+            <!-- Tabs: Log In / Sign Up -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-navy-950/80 border border-white/10 mb-5">
+                <button type="button" id="auth-tab-login" class="py-2 rounded-lg text-xs font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 transition-colors cursor-pointer">Log In</button>
+                <button type="button" id="auth-tab-signup" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer">Sign Up</button>
+            </div>
+
+            <!-- Auth Error Banner -->
+            <div id="user-auth-error" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-medium"></div>
+
+            <!-- Continue with Google -->
+            <button id="user-google-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-navy-950 hover:bg-slate-100 font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                    <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                    <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                    <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+
+            <div class="my-5 flex items-center gap-3">
+                <div class="h-px flex-1 bg-white/10"></div>
+                <span class="text-[11px] uppercase tracking-wider text-slate-500">or with email</span>
+                <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+
+            <!-- Email / Password Form -->
+            <form id="user-auth-form" class="space-y-4">
+                <div id="auth-fullname-wrap" class="hidden">
+                    <label for="auth-fullname" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
+                    <input type="text" id="auth-fullname" placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                </div>
+                <div>
+                    <label for="auth-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                </div>
+                <div>
+                    <label for="auth-password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
+                </div>
+                <button type="submit" id="user-auth-submit-btn" class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
+                    Log In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 10. MASTER ADMIN GATE & CONTROL CENTER OVERLAY            -->
     <!-- ========================================================= -->
     <div id="admin-overlay" class="fixed inset-0 z-[100] hidden bg-navy-950/95 backdrop-blur-xl overflow-y-auto">
         <!-- Toast Notification -->
@@ -965,59 +1080,7 @@
             <span id="admin-toast-text">Saved!</span>
         </div>
 
-        <!-- STEP 1: FIREBASE AUTH LOGIN (Server-Verified via Firestore Rules) -->
-        <div id="admin-auth-view" class="min-h-screen flex items-center justify-center p-4">
-            <div class="glass-card rounded-2xl p-7 sm:p-8 w-full max-w-md relative">
-                <button type="button" class="close-admin-btn absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Admin Portal">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-
-                <div class="mb-6">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/25 text-[11px] font-semibold text-brand-cyan mb-3">
-                        Step 1 of 2 • Identity Verification
-                    </span>
-                    <h2 class="font-heading font-bold text-2xl text-white">Master Admin Sign In</h2>
-                    <p class="mt-1 text-xs text-slate-400">Sign in with your authorized administrator account.</p>
-                </div>
-
-                <!-- Auth Error Banner -->
-                <div id="auth-error-box" class="hidden mb-5 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-medium"></div>
-
-                <!-- Google Sign-In Button -->
-                <button id="google-signin-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-navy-950 hover:bg-slate-100 font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-                        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-                        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                    </svg>
-                    <span>Sign in with Google</span>
-                </button>
-
-                <div class="my-5 flex items-center gap-3">
-                    <div class="h-px flex-1 bg-white/10"></div>
-                    <span class="text-[11px] uppercase tracking-wider text-slate-500">or Email &amp; Password</span>
-                    <div class="h-px flex-1 bg-white/10"></div>
-                </div>
-
-                <!-- Email & Password Form -->
-                <form id="admin-email-login-form" class="space-y-4">
-                    <div>
-                        <label for="admin-login-email" class="block text-xs font-medium text-slate-300 mb-1.5">Admin Email</label>
-                        <input type="email" id="admin-login-email" required placeholder="admin@example.com" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
-                    </div>
-                    <div>
-                        <label for="admin-login-password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
-                        <input type="password" id="admin-login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rounded-xl bg-navy-950/80 border border-white/10 focus:outline-none focus:border-brand-cyan">
-                    </div>
-                    <button type="submit" class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-navy-950 btn-gradient cursor-pointer">
-                        Continue to Security Check
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <!-- STEP 2A: FIRST-TIME SECURITY PIN SETUP (When admin_config/security does not exist) -->
+        <!-- STEP 1A: FIRST-TIME SECURITY PIN SETUP (When admin_config/security does not exist) -->
         <div id="admin-pin-setup-view" class="hidden min-h-screen flex items-center justify-center p-4">
             <div class="glass-card rounded-2xl p-7 sm:p-8 w-full max-w-md relative">
                 <button type="button" class="close-admin-btn absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer" aria-label="Close Admin Portal">
@@ -1251,142 +1314,44 @@
     <!-- ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updateProfile,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =============================================================
-        // LIVE FIREBASE CONFIGURATION (remtier-b7568)
+        // LIVE FIREBASE CONFIGURATION (remtier-ebdfb)
         // =============================================================
         const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyAJavV5PovoejuGvl0JLRGzlT4veRugzVk",
-    authDomain: "remtier-ebdfb.firebaseapp.com",
-    projectId: "remtier-ebdfb",
-    storageBucket: "remtier-ebdfb.firebasestorage.app",
-    messagingSenderId: "742692156542",
-    appId: "1:742692156542:web:e7a647de1010930145542f",
-    measurementId: "G-6H0V51SD2X"
-};
-
-        const app = initializeApp(FIREBASE_CONFIG);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        // =============================================================
-        // SHA-256 HASHING HELPER (Web Crypto API)
-        // =============================================================
-        async function hashPinSha256(pin) {
-            const encoded = new TextEncoder().encode(String(pin));
-            const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-
-        // =============================================================
-        // DEFAULT DATA & MULTI-CURRENCY ENGINE
-        // =============================================================
-        const CURRENCY_RATES = {
-            USD: { symbol: "$", prefix: true, rate: 1, roundTo: 10 },
-            AED: { symbol: "AED ", prefix: true, rate: 3.67, roundTo: 50 },
-            EUR: { symbol: "€", prefix: true, rate: 0.92, roundTo: 10 },
-            GBP: { symbol: "£", prefix: true, rate: 0.79, roundTo: 10 },
-            INR: { symbol: "₹", prefix: true, rate: 84, roundTo: 500 },
-            SAR: { symbol: "SAR ", prefix: true, rate: 3.75, roundTo: 50 },
-            CAD: { symbol: "C$", prefix: true, rate: 1.38, roundTo: 10 },
-            AUD: { symbol: "A$", prefix: true, rate: 1.52, roundTo: 10 }
+            apiKey: "AIzaSyAJavV5PovoejuGvl0JLRGzlT4veRugzVk",
+            authDomain: "remtier-ebdfb.firebaseapp.com",
+            projectId: "remtier-ebdfb",
+            storageBucket: "remtier-ebdfb.firebasestorage.app",
+            messagingSenderId: "742692156542",
+            appId: "1:742692156542:web:e7a647de1010930145542f",
+            measurementId: "G-6H0V51SD2X"
         };
-
-        const DEFAULT_PRICING_CONFIG = {
-            packages: [
-                {
-                    id: "starter",
-                    name: "Starter",
-                    tagline: "Landing Page / Portfolio",
-                    baseUsd: 350,
-                    deliveryTime: "3–5 days",
-                    projectType: "Landing Page",
-                    budgetIndex: 0,
-                    popular: false,
-                    features: [
-                        "1 custom-designed responsive page",
-                        "Contact form & WhatsApp/Email links",
-                        "Free SSL & core SEO setup",
-                        "Fast delivery (3–5 days)"
-                    ]
-                },
-                {
-                    id: "business",
-                    name: "Business Pro",
-                    tagline: "Multi-page business website",
-                    baseUsd: 850,
-                    deliveryTime: "7–10 days",
-                    projectType: "Business Website",
-                    budgetIndex: 1,
-                    popular: true,
-                    features: [
-                        "Up to 5 custom pages (Home, About, Services, etc.)",
-                        "Mobile-first UI & smooth animations",
-                        "Lead capture forms & analytics setup",
-                        "Domain, free SSL & launch support"
-                    ]
-                },
-                {
-                    id: "custom",
-                    name: "Custom Build",
-                    tagline: "E-Commerce / Web App / Custom Portal",
-                    baseUsd: 2000,
-                    deliveryTime: "2–4 weeks",
-                    projectType: "Custom Web App",
-                    budgetIndex: 2,
-                    popular: false,
-                    features: [
-                        "Full store or custom web app architecture",
-                        "Dashboards, auth & database integration",
-                        "Payment gateways & third-party APIs",
-                        "Priority post-launch support"
-                    ]
-                }
-            ],
-            budgetThresholds: [500, 1500, 3000, 3000]
-        };
-
-        const DEFAULT_CONTACT_SETTINGS = {
-            email: "info@remtier.com",
-            whatsapp: "1234567890"
-        };
-
+// ... existing code ... -->
         // In-Memory Live State
         let pricingState = JSON.parse(JSON.stringify(DEFAULT_PRICING_CONFIG));
         let contactState = { ...DEFAULT_CONTACT_SETTINGS };
         let inquiriesState = [];
         let currentCurrency = "USD";
-        let currentAdminUser = null;
+        let currentUser = null;
+        let isVerifiedAdmin = false;
         let storedPinHash = null;
         let pinUnlocked = false;
         let pinBuffer = "";
-
-        function formatConvertedAmount(usdAmount, currencyCode) {
-            const cfg = CURRENCY_RATES[currencyCode] || CURRENCY_RATES.USD;
-            const raw = Number(usdAmount) * cfg.rate;
-            const rounded = Math.max(cfg.roundTo, Math.round(raw / cfg.roundTo) * cfg.roundTo);
-            const locale = currencyCode === "INR" ? "en-IN" : "en-US";
-            return `${cfg.symbol}${rounded.toLocaleString(locale)}`;
-        }
-
-        function getBudgetLabels(currencyCode) {
-            const [t1, t2, t3, t4] = pricingState.budgetThresholds;
-            const f1 = formatConvertedAmount(t1, currencyCode);
-            const f2 = formatConvertedAmount(t2, currencyCode);
-            const f3 = formatConvertedAmount(t3, currencyCode);
-            const f4 = formatConvertedAmount(t4, currencyCode);
-            return [
-                `Under ${f1}`,
-                `${f1} – ${f2}`,
-                `${f2} – ${f3}`,
-                `${f4}+`,
-                "Not sure yet"
-            ];
-        }
-
+        let isRestoringPrefs = false;
+        let draftSaveTimer = null;
+// ... existing code ... -->
         function showAdminToast(msg) {
             const toast = document.getElementById("admin-toast");
             const text = document.getElementById("admin-toast-text");
@@ -1395,363 +1360,461 @@
             setTimeout(() => toast.classList.add("hidden"), 2800);
         }
 
-        function copyTextSafe(text, onSuccess) {
-            const temp = document.createElement("textarea");
-            temp.value = text;
-            temp.setAttribute("readonly", "");
-            temp.style.position = "absolute";
-            temp.style.left = "-9999px";
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand("copy");
-                if (onSuccess) onSuccess();
-            } catch (err) {
-                console.error("Copy failed:", err);
-            } finally {
-                document.body.removeChild(temp);
-            }
+        function showSiteToast(msg) {
+            const toast = document.getElementById("site-toast");
+            const text = document.getElementById("site-toast-text");
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3200);
         }
-
-        function escapeHtml(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        // =============================================================
-        // PUBLIC UI: MOBILE MENU, SCROLL REVEAL, PRICING & CONTACT
-        // =============================================================
-        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        const menuIconOpen = document.getElementById("menu-icon-open");
-        const menuIconClose = document.getElementById("menu-icon-close");
-
-        function toggleMobileMenu(forceClose = false) {
-            const isHidden = mobileMenu.classList.contains("hidden");
-            const shouldOpen = forceClose ? false : isHidden;
-            mobileMenu.classList.toggle("hidden", !shouldOpen);
-            menuIconOpen.classList.toggle("hidden", shouldOpen);
-            menuIconClose.classList.toggle("hidden", !shouldOpen);
-            mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
-        }
-
-        mobileMenuBtn.addEventListener("click", () => toggleMobileMenu(false));
-        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-            link.addEventListener("click", () => toggleMobileMenu(true));
-        });
-
-        // Scroll-Reveal Intersection Observer
-        const revealEls = document.querySelectorAll(".reveal");
-        if ("IntersectionObserver" in window) {
-            const revealObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("visible");
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.1 }
-            );
-            revealEls.forEach((el) => revealObserver.observe(el));
-        } else {
-            revealEls.forEach((el) => el.classList.add("visible"));
-        }
-
-        // Public Form & Currency Elements
-        const currencySelects = document.querySelectorAll(".currency-sync");
-        const formCurrencySelect = document.getElementById("form-currency");
-        const budgetSelect = document.getElementById("client-budget");
-        const projectTypeSelect = document.getElementById("project-type");
-        const contactFormCard = document.getElementById("contact-form-card");
-        const projectForm = document.getElementById("project-form");
-        const formSuccess = document.getElementById("form-success");
-
-        function applyContactSettings() {
-            const emailLink = document.getElementById("public-email-link");
-            const waLink = document.getElementById("public-whatsapp-link");
-            const settingEmail = document.getElementById("setting-email");
-            const settingWa = document.getElementById("setting-whatsapp");
-
-            const email = contactState.email || DEFAULT_CONTACT_SETTINGS.email;
-            const cleanWa = String(contactState.whatsapp || DEFAULT_CONTACT_SETTINGS.whatsapp).replace(/\D/g, "");
-
-            if (emailLink) {
-                emailLink.href = `mailto:${email}`;
-                emailLink.textContent = email;
-            }
-            if (waLink) {
-                waLink.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent("Hi Remtier, I'd like to discuss a website project.")}`;
-            }
-            if (settingEmail) settingEmail.value = email;
-            if (settingWa) settingWa.value = contactState.whatsapp || "";
-        }
-
-        function scrollAndPreselectForm(projectType, budgetIndex = null) {
-            if (formSuccess && !formSuccess.classList.contains("hidden")) {
-                formSuccess.classList.add("hidden");
-                projectForm.classList.remove("hidden");
-            }
-            if (projectType && projectTypeSelect) {
-                const match = Array.from(projectTypeSelect.options).find((o) => o.value === projectType);
-                if (match) projectTypeSelect.value = projectType;
-            }
-            if (budgetIndex !== null && budgetSelect && budgetSelect.options[budgetIndex]) {
-                budgetSelect.selectedIndex = budgetIndex;
-            }
-            const contactSection = document.getElementById("contact");
-            if (contactSection) contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-            if (contactFormCard) {
-                contactFormCard.classList.remove("form-highlight");
-                void contactFormCard.offsetWidth;
-                contactFormCard.classList.add("form-highlight");
-            }
-        }
-
-        function renderPricingCards() {
-            const container = document.getElementById("pricing-cards-container");
-            if (!container) return;
-            container.innerHTML = "";
-
-            pricingState.packages.forEach((pkg) => {
-                const priceDisplay = formatConvertedAmount(pkg.baseUsd, currentCurrency);
-                const featuresHtml = (pkg.features || [])
-                    .map(
-                        (f) => `
-                        <li class="flex items-start gap-2.5 text-sm text-slate-300">
-                            <svg class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            <span>${escapeHtml(f)}</span>
-                        </li>`
-                    )
-                    .join("");
-
-                const innerContent = `
-                    <div class="flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-heading font-bold text-xl text-white">${escapeHtml(pkg.name)}</h3>
-                            ${pkg.popular ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">Most Popular</span>` : ""}
-                        </div>
-                        <p class="mt-1.5 text-sm text-slate-400">${escapeHtml(pkg.tagline)}</p>
-                        <div class="mt-6 flex items-baseline gap-1.5">
-                            <span class="text-xs font-medium text-slate-400">From</span>
-                            <span class="font-heading font-extrabold text-3xl sm:text-4xl text-white">${escapeHtml(priceDisplay)}</span>
-                        </div>
-                        <p class="mt-1 text-xs text-slate-500">Est. delivery: ${escapeHtml(pkg.deliveryTime)}</p>
-                        <ul class="mt-6 space-y-3 border-t border-white/[0.08] pt-6">
-                            ${featuresHtml}
-                        </ul>
-                    </div>
-                    <div class="mt-8">
-                        <button type="button" data-pkg-type="${escapeHtml(pkg.projectType)}" data-pkg-budget="${pkg.budgetIndex ?? 1}" class="choose-pkg-btn w-full py-3 px-4 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                            pkg.popular
-                                ? "text-navy-950 btn-gradient"
-                                : "text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10"
-                        }">
-                            Choose ${escapeHtml(pkg.name)}
-                        </button>
-                    </div>
-                `;
-
-                const wrapper = document.createElement("div");
-                if (pkg.popular) {
-                    wrapper.className = "popular-card-wrap shadow-2xl shadow-brand-cyan/10";
-                    wrapper.innerHTML = `<div class="popular-card-inner p-6 sm:p-7 h-full flex flex-col justify-between">${innerContent}</div>`;
-                } else {
-                    wrapper.className = "glass-card glass-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between";
-                    wrapper.innerHTML = innerContent;
-                }
-                container.appendChild(wrapper);
-            });
-
-            container.querySelectorAll(".choose-pkg-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const type = btn.getAttribute("data-pkg-type");
-                    const bIdx = Number(btn.getAttribute("data-pkg-budget"));
-                    scrollAndPreselectForm(type, Number.isNaN(bIdx) ? null : bIdx);
-                });
-            });
-        }
-
-        function applyCurrency(currencyCode, preserveBudgetSelection = true) {
-            currentCurrency = CURRENCY_RATES[currencyCode] ? currencyCode : "USD";
-            currencySelects.forEach((sel) => {
-                if (sel.value !== currentCurrency) sel.value = currentCurrency;
-            });
-
-            const prevIndex = preserveBudgetSelection && budgetSelect.selectedIndex >= 0 ? budgetSelect.selectedIndex : 1;
-            const labels = getBudgetLabels(currentCurrency);
-            budgetSelect.innerHTML = labels
-                .map((label) => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`)
-                .join("");
-            budgetSelect.selectedIndex = Math.min(prevIndex, labels.length - 1);
-
-            renderPricingCards();
-        }
-
+// ... existing code ... -->
         // Showcase "Request Something Like This" buttons
         document.querySelectorAll(".showcase-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const type = btn.getAttribute("data-showcase-type");
                 scrollAndPreselectForm(type, null);
+                saveUserPreferencesImmediate();
             });
         });
 
         // Currency sync
         currencySelects.forEach((sel) => {
-            sel.addEventListener("change", (e) => applyCurrency(e.target.value, true));
-        });
-
-        // One-Click Copy Email
-        const copyEmailBtn = document.getElementById("copy-email-btn");
-        const copyEmailText = document.getElementById("copy-email-text");
-        copyEmailBtn.addEventListener("click", () => {
-            copyTextSafe(contactState.email, () => {
-                copyEmailText.textContent = "Copied!";
-                copyEmailBtn.classList.add("text-emerald-300", "border-emerald-500/40");
-                setTimeout(() => {
-                    copyEmailText.textContent = "Copy Email";
-                    copyEmailBtn.classList.remove("text-emerald-300", "border-emerald-500/40");
-                }, 2200);
+            sel.addEventListener("change", (e) => {
+                applyCurrency(e.target.value, true);
+                saveUserPreferencesImmediate();
             });
         });
 
-        // Contact Form Submission (Saves directly to Firestore)
-        const nameInput = document.getElementById("client-name");
-        const emailInput = document.getElementById("client-email");
-        const messageInput = document.getElementById("client-message");
-        const errorName = document.getElementById("error-name");
-        const errorEmail = document.getElementById("error-email");
-        const resetFormBtn = document.getElementById("reset-form-btn");
+        // Save dropdown selections immediately for logged-in users
+        projectTypeSelect.addEventListener("change", () => saveUserPreferencesImmediate());
+        budgetSelect.addEventListener("change", () => saveUserPreferencesImmediate());
 
-        function isValidEmail(val) {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-        }
-
+        // One-Click Copy Email
+// ... existing code ... -->
         nameInput.addEventListener("input", () => {
             errorName.classList.add("hidden");
             nameInput.classList.remove("border-rose-400");
+            scheduleDraftSave();
         });
         emailInput.addEventListener("input", () => {
             errorEmail.classList.add("hidden");
             emailInput.classList.remove("border-rose-400");
+            scheduleDraftSave();
+        });
+        messageInput.addEventListener("input", () => {
+            scheduleDraftSave();
+        });
+// ... existing code ... -->
+        // =============================================================
+        // USER PREFERENCES & ACTIVITY SYNC (Firestore: users/{uid})
+        // =============================================================
+        async function saveUserPreferencesImmediate() {
+            if (!currentUser || isRestoringPrefs) return;
+            try {
+                await setDoc(
+                    doc(db, "users", currentUser.uid),
+                    {
+                        currency: currentCurrency,
+                        projectType: projectTypeSelect.value,
+                        budgetIndex: budgetSelect.selectedIndex,
+                        draftName: nameInput.value.trim(),
+                        draftEmail: emailInput.value.trim(),
+                        draftMessage: messageInput.value,
+                        updatedAt: Date.now()
+                    },
+                    { merge: true }
+                );
+            } catch (err) {
+                console.warn("Could not save user preferences:", err.message);
+            }
+        }
+
+        function scheduleDraftSave() {
+            if (!currentUser || isRestoringPrefs) return;
+            clearTimeout(draftSaveTimer);
+            draftSaveTimer = setTimeout(() => {
+                saveUserPreferencesImmediate();
+            }, 600);
+        }
+
+        async function loadUserPreferences(user) {
+            isRestoringPrefs = true;
+            try {
+                const snap = await getDoc(doc(db, "users", user.uid));
+                let hadSavedData = false;
+
+                if (snap.exists()) {
+                    const prefs = snap.data();
+                    hadSavedData = true;
+
+                    if (prefs.currency && CURRENCY_RATES[prefs.currency]) {
+                        applyCurrency(prefs.currency, false);
+                    }
+                    if (prefs.projectType) {
+                        const match = Array.from(projectTypeSelect.options).find((o) => o.value === prefs.projectType);
+                        if (match) projectTypeSelect.value = prefs.projectType;
+                    }
+                    if (typeof prefs.budgetIndex === "number" && budgetSelect.options[prefs.budgetIndex]) {
+                        budgetSelect.selectedIndex = prefs.budgetIndex;
+                    }
+                    if (prefs.draftName) nameInput.value = prefs.draftName;
+                    if (prefs.draftEmail) emailInput.value = prefs.draftEmail;
+                    if (prefs.draftMessage) messageInput.value = prefs.draftMessage;
+                }
+
+                // Pre-fill empty name/email from Firebase Auth profile
+                if (!nameInput.value.trim() && user.displayName) {
+                    nameInput.value = user.displayName;
+                }
+                if (!emailInput.value.trim() && user.email) {
+                    emailInput.value = user.email;
+                }
+
+                if (hadSavedData) {
+                    showSiteToast("Welcome back! Your saved preferences are loaded.");
+                } else {
+                    showSiteToast("Signed in! Your preferences will now sync automatically.");
+                }
+            } catch (err) {
+                console.warn("Could not load user preferences:", err.message);
+            } finally {
+                isRestoringPrefs = false;
+            }
+        }
+
+        // =============================================================
+        // PUBLIC USER AUTH MODAL & NAVBAR PROFILE UI
+        // =============================================================
+        const navLoginBtn = document.getElementById("nav-login-btn");
+        const navUserMenu = document.getElementById("nav-user-menu");
+        const navUserBtn = document.getElementById("nav-user-btn");
+        const navUserDropdown = document.getElementById("nav-user-dropdown");
+        const dropdownAdminBtn = document.getElementById("dropdown-admin-btn");
+        const mobileLoginBtn = document.getElementById("mobile-login-btn");
+        const mobileAdminBtn = document.getElementById("mobile-admin-btn");
+
+        const userAuthModal = document.getElementById("user-auth-modal");
+        const authTabLogin = document.getElementById("auth-tab-login");
+        const authTabSignup = document.getElementById("auth-tab-signup");
+        const authFullnameWrap = document.getElementById("auth-fullname-wrap");
+        const authFullnameInput = document.getElementById("auth-fullname");
+        const userAuthSubmitBtn = document.getElementById("user-auth-submit-btn");
+        const userAuthError = document.getElementById("user-auth-error");
+        let authMode = "login";
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            userAuthError.classList.add("hidden");
+            if (mode === "signup") {
+                authTabSignup.className = "py-2 rounded-lg text-xs font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 transition-colors cursor-pointer";
+                authTabLogin.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer";
+                authFullnameWrap.classList.remove("hidden");
+                authFullnameInput.required = true;
+                userAuthSubmitBtn.textContent = "Create Account";
+            } else {
+                authTabLogin.className = "py-2 rounded-lg text-xs font-semibold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 transition-colors cursor-pointer";
+                authTabSignup.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer";
+                authFullnameWrap.classList.add("hidden");
+                authFullnameInput.required = false;
+                userAuthSubmitBtn.textContent = "Log In";
+            }
+        }
+
+        function openUserAuthModal(mode = "login") {
+            setAuthMode(mode);
+            userAuthModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeUserAuthModal() {
+            userAuthModal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function showUserAuthError(msg) {
+            userAuthError.textContent = msg;
+            userAuthError.classList.remove("hidden");
+        }
+
+        authTabLogin.addEventListener("click", () => setAuthMode("login"));
+        authTabSignup.addEventListener("click", () => setAuthMode("signup"));
+        navLoginBtn.addEventListener("click", () => openUserAuthModal("login"));
+        mobileLoginBtn.addEventListener("click", () => {
+            toggleMobileMenu(true);
+            openUserAuthModal("login");
+        });
+        document.getElementById("close-auth-modal-btn").addEventListener("click", closeUserAuthModal);
+        userAuthModal.addEventListener("click", (e) => {
+            if (e.target === userAuthModal) closeUserAuthModal();
         });
 
-        projectForm.addEventListener("submit", async (e) => {
+        // Toggle user dropdown
+        navUserBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isHidden = navUserDropdown.classList.contains("hidden");
+            navUserDropdown.classList.toggle("hidden", !isHidden);
+            navUserBtn.setAttribute("aria-expanded", String(isHidden));
+        });
+        document.addEventListener("click", (e) => {
+            if (!navUserMenu.contains(e.target)) {
+                navUserDropdown.classList.add("hidden");
+                navUserBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        // Google Sign-In
+        document.getElementById("user-google-btn").addEventListener("click", async () => {
+            userAuthError.classList.add("hidden");
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+                closeUserAuthModal();
+            } catch (err) {
+                showUserAuthError(err.message || "Google sign-in failed.");
+            }
+        });
+
+        // Email / Password Login & Sign Up
+        document.getElementById("user-auth-form").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const nameVal = nameInput.value.trim();
-            const emailVal = emailInput.value.trim();
-            const typeVal = projectTypeSelect.value;
-            const currencyVal = formCurrencySelect.value;
-            const budgetVal = budgetSelect.value;
-            const formattedBudget = `${budgetVal} (${currencyVal})`;
-            const messageVal = messageInput.value.trim() || "No additional details provided.";
-
-            let valid = true;
-            if (!nameVal) {
-                errorName.classList.remove("hidden");
-                nameInput.classList.add("border-rose-400");
-                valid = false;
-            }
-            if (!emailVal || !isValidEmail(emailVal)) {
-                errorEmail.classList.remove("hidden");
-                emailInput.classList.add("border-rose-400");
-                valid = false;
-            }
-            if (!valid) return;
-
-            const inquiryRecord = {
-                name: nameVal,
-                email: emailVal,
-                projectType: typeVal,
-                currency: currencyVal,
-                budget: formattedBudget,
-                message: messageVal,
-                status: "New",
-                createdAt: Date.now()
-            };
+            userAuthError.classList.add("hidden");
+            const email = document.getElementById("auth-email").value.trim();
+            const password = document.getElementById("auth-password").value;
 
             try {
-                await addDoc(collection(db, "inquiries"), inquiryRecord);
+                if (authMode === "signup") {
+                    const fullName = authFullnameInput.value.trim();
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    if (fullName) {
+                        await updateProfile(cred.user, { displayName: fullName });
+                    }
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                }
+                e.target.reset();
+                closeUserAuthModal();
             } catch (err) {
-                console.error("Failed to save inquiry to Firestore:", err);
+                showUserAuthError(err.message || "Authentication failed. Please check your credentials.");
+            }
+        });
+
+        // =============================================================
+        // MASTER ADMIN PORTAL (HIDDEN UNTIL VERIFIED ON LOGIN)
+        // =============================================================
+        const adminOverlay = document.getElementById("admin-overlay");
+        const adminPinSetupView = document.getElementById("admin-pin-setup-view");
+        const adminPinView = document.getElementById("admin-pin-view");
+        const adminDashboardView = document.getElementById("admin-dashboard-view");
+        const pinCard = document.getElementById("pin-card");
+        const pinDots = document.querySelectorAll(".pin-dot");
+        const pinError = document.getElementById("pin-error");
+
+        function hideAllAdminViews() {
+            adminPinSetupView.classList.add("hidden");
+            adminPinView.classList.add("hidden");
+            adminDashboardView.classList.add("hidden");
+        }
+
+        async function openAdminPortal() {
+            if (!isVerifiedAdmin || !currentUser) return;
+            navUserDropdown.classList.add("hidden");
+            toggleMobileMenu(true);
+            adminOverlay.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            await evaluateAdminAccess();
+        }
+
+        function closeAdminPortal() {
+            adminOverlay.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        async function evaluateAdminAccess() {
+            hideAllAdminViews();
+            if (!currentUser || !isVerifiedAdmin) {
+                closeAdminPortal();
+                return;
             }
 
-            // Populate confirmation summary
-            document.getElementById("summary-name").textContent = nameVal;
-            document.getElementById("summary-type").textContent = typeVal;
-            document.getElementById("summary-budget").textContent = formattedBudget;
-            document.getElementById("summary-email").textContent = emailVal;
-            document.getElementById("summary-message").textContent = messageVal;
+            if (pinUnlocked) {
+                document.getElementById("admin-user-email").textContent = currentUser.email;
+                adminDashboardView.classList.remove("hidden");
+                renderAdminPricingEditor();
+                renderInquiriesList();
+                applyContactSettings();
+                startInquiriesListener();
+                return;
+            }
 
-            const plainTextBody =
-                `Hi Remtier,\n\n` +
-                `Name: ${nameVal}\n` +
-                `Email: ${emailVal}\n` +
-                `Project Type: ${typeVal}\n` +
-                `Estimated Budget: ${formattedBudget}\n\n` +
-                `Project Details:\n${messageVal}`;
+            if (storedPinHash) {
+                pinBuffer = "";
+                updatePinDots();
+                pinError.textContent = "";
+                adminPinView.classList.remove("hidden");
+            } else {
+                document.getElementById("pin-setup-error").classList.add("hidden");
+                document.getElementById("admin-pin-setup-form").reset();
+                adminPinSetupView.classList.remove("hidden");
+            }
+        }
 
-            const subject = encodeURIComponent(`Website Inquiry (${typeVal}) — ${nameVal}`);
-            const cleanWa = String(contactState.whatsapp || "").replace(/\D/g, "");
-            document.getElementById("mailto-btn").href = `mailto:${contactState.email}?subject=${subject}&body=${encodeURIComponent(plainTextBody)}`;
-            document.getElementById("whatsapp-submit-btn").href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(plainTextBody)}`;
+        dropdownAdminBtn.addEventListener("click", openAdminPortal);
+        mobileAdminBtn.addEventListener("click", openAdminPortal);
+        document.querySelectorAll(".close-admin-btn").forEach((btn) => btn.addEventListener("click", closeAdminPortal));
 
-            projectForm.classList.add("hidden");
-            formSuccess.classList.remove("hidden");
-        });
+        // Central Auth State Listener (Handles User UI, Preference Sync & Silent Admin Check)
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user || null;
+            isVerifiedAdmin = false;
+            storedPinHash = null;
+            pinUnlocked = false;
+            dropdownAdminBtn.classList.add("hidden");
+            mobileAdminBtn.classList.add("hidden");
 
-        resetFormBtn.addEventListener("click", () => {
-            const cur = formCurrencySelect.value;
-            projectForm.reset();
-            applyCurrency(cur, false);
-            formSuccess.classList.add("hidden");
-            projectForm.classList.remove("hidden");
-        });
+            if (user) {
+                const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "User");
+                const initial = displayName.charAt(0).toUpperCase();
 
-        // =============================================================
-        // FIRESTORE REAL-TIME LISTENERS (settings/site)
-        // =============================================================
-        onSnapshot(
-            doc(db, "settings", "site"),
-            (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (Array.isArray(data.packages) && data.packages.length) {
-                        pricingState.packages = data.packages;
-                    }
-                    if (Array.isArray(data.budgetThresholds) && data.budgetThresholds.length === 4) {
-                        pricingState.budgetThresholds = data.budgetThresholds;
-                    }
-                    if (data.email) contactState.email = data.email;
-                    if (data.whatsapp) contactState.whatsapp = data.whatsapp;
+                navLoginBtn.classList.add("hidden");
+                mobileLoginBtn.classList.add("hidden");
+                navUserMenu.classList.remove("hidden");
 
-                    applyContactSettings();
-                    applyCurrency(currentCurrency, true);
-                    renderAdminPricingEditor();
+                document.getElementById("nav-user-avatar").textContent = initial;
+                document.getElementById("nav-user-name").textContent = displayName;
+                document.getElementById("dropdown-user-name").textContent = displayName;
+                document.getElementById("dropdown-user-email").textContent = user.email || "";
+
+                // 1. Load saved user preferences from Firestore
+                loadUserPreferences(user);
+
+                // 2. Silently check if this user is an authorized Admin via Firestore Rules
+                try {
+                    const secSnap = await getDoc(doc(db, "admin_config", "security"));
+                    isVerifiedAdmin = true;
+                    storedPinHash = secSnap.exists() && secSnap.data().pinHash ? secSnap.data().pinHash : null;
+                    dropdownAdminBtn.classList.remove("hidden");
+                    mobileAdminBtn.classList.remove("hidden");
+                } catch (err) {
+                    // Normal user (permission-denied): keep Admin Panel completely hidden
+                    isVerifiedAdmin = false;
+                    storedPinHash = null;
                 }
-            },
-            (err) => console.warn("Site settings listener error:", err.message)
-        );
+            } else {
+                navLoginBtn.classList.remove("hidden");
+                mobileLoginBtn.classList.remove("hidden");
+                navUserMenu.classList.add("hidden");
+                if (inquiriesUnsub) {
+                    inquiriesUnsub();
+                    inquiriesUnsub = null;
+                }
+                closeAdminPortal();
+            }
+        });
 
-        let inquiriesUnsub = null;
-        function startInquiriesListener() {
-            if (inquiriesUnsub) return;
-            inquiriesUnsub = onSnapshot(
-                collection(db, "inquiries"),
-                (snapshot) => {
-                    inquiriesState = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-                    inquiriesState.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    renderInquiriesList();
-                },
-                (err) => console.warn("Inquiries listener error:", err.message)
-            );
+        // Step 1A: First-Time PIN Setup Form
+        document.getElementById("admin-pin-setup-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById("pin-setup-error");
+            const p1 = document.getElementById("setup-pin-1").value.trim();
+            const p2 = document.getElementById("setup-pin-2").value.trim();
+
+            if (!/^\d{4}$/.test(p1)) {
+                errBox.textContent = "PIN must be exactly 4 digits.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+            if (p1 !== p2) {
+                errBox.textContent = "PINs do not match. Please try again.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            try {
+                const pinHash = await hashPinSha256(p1);
+                await setDoc(doc(db, "admin_config", "security"), {
+                    pinHash,
+                    updatedAt: Date.now()
+                });
+                storedPinHash = pinHash;
+                pinUnlocked = true;
+                await evaluateAdminAccess();
+                showAdminToast("Admin PIN saved securely!");
+            } catch (err) {
+                errBox.textContent = "Failed to save PIN: " + err.message;
+                errBox.classList.remove("hidden");
+            }
+        });
+
+        // Step 1B: PIN Keypad Logic (SHA-256 Comparison)
+        function updatePinDots() {
+            pinDots.forEach((dot, idx) => {
+                if (idx < pinBuffer.length) {
+                    dot.classList.add("bg-brand-cyan", "border-brand-cyan", "scale-110");
+                    dot.classList.remove("bg-transparent", "border-white/25");
+                } else {
+                    dot.classList.remove("bg-brand-cyan", "border-brand-cyan", "scale-110");
+                    dot.classList.add("bg-transparent", "border-white/25");
+                }
+            });
+        }
+
+        async function handlePinDigit(digit) {
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += digit;
+            pinError.textContent = "";
+            updatePinDots();
+
+            if (pinBuffer.length === 4) {
+                const enteredHash = await hashPinSha256(pinBuffer);
+                if (storedPinHash && enteredHash === storedPinHash) {
+                    pinUnlocked = true;
+                    setTimeout(() => evaluateAdminAccess(), 160);
+                } else {
+                    pinError.textContent = "Incorrect PIN. Try again.";
+                    pinCard.classList.remove("pin-shake");
+                    void pinCard.offsetWidth;
+                    pinCard.classList.add("pin-shake");
+                    setTimeout(() => {
+                        pinBuffer = "";
+                        updatePinDots();
+                    }, 450);
+                }
+            }
+        }
+
+        document.querySelectorAll(".pin-key").forEach((btn) => {
+            btn.addEventListener("click", () => handlePinDigit(btn.getAttribute("data-pin")));
+        });
+        document.getElementById("pin-clear").addEventListener("click", () => {
+            pinBuffer = "";
+            pinError.textContent = "";
+            updatePinDots();
+        });
+        document.getElementById("pin-back").addEventListener("click", () => {
+            pinBuffer = pinBuffer.slice(0, -1);
+            pinError.textContent = "";
+            updatePinDots();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (adminOverlay.classList.contains("hidden") || adminPinView.classList.contains("hidden")) return;
+            if (e.key >= "0" && e.key <= "9") handlePinDigit(e.key);
+            if (e.key === "Backspace") {
+                pinBuffer = pinBuffer.slice(0, -1);
+                updatePinDots();
+            }
+        });
+
+        async function performSignOut() {
+            await signOut(auth);
+            showSiteToast("Signed out.");
+        }
+
+        document.getElementById("dropdown-signout-btn").addEventListener("click", performSignOut);
+        document.getElementById("admin-signout-btn").addEventListener("click", performSignOut);
+        document.getElementById("pin-signout-btn").addEventListener("click", performSignOut);
         }
 
         // =============================================================
