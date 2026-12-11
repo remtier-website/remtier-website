@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Remtier — Websites Built to Win Clients</title>
     <meta name="description" content="Remtier (remtier.com) is a modern web design and development agency building fast, custom websites, e-commerce stores, and web apps.">
+    <link rel="icon" type="image/png" href="remtier-logo.png">
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,6 +208,22 @@
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
+        }
+
+        .brand-logo-img {
+            width: 150px;
+            height: 44px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .brand-logo-img-footer {
+            width: 120px;
+            height: 36px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         .brand-logo svg {
@@ -1452,23 +1469,9 @@
     <!-- ========================================================= -->
     <header class="navbar">
         <div class="container navbar-inner">
-            <!-- Inline SVG Remtier Logo -->
+            <!-- Remtier Logo -->
             <a href="#" class="brand-logo" aria-label="Remtier Home">
-                <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="remtierGradNav" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#00E5FF"/>
-                            <stop offset="100%" stop-color="#7C3AED"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M26 36C32.6274 36 38 30.6274 38 24C38 17.3726 32.6274 12 26 12" stroke="url(#remtierGradNav)" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-                    <path d="M29 35.4C31.8 32.5 33.4 28.4 33.4 24C33.4 19.6 31.8 15.5 29 12.6" stroke="url(#remtierGradNav)" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
-                    <path d="M6 34H13V26H20V18H27V11" stroke="url(#remtierGradNav)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M20.5 25.5L17.5 28.5L20.5 31.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M29.5 25.5L32.5 28.5L29.5 31.5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M26.2 24.5L23.8 32.5" stroke="url(#remtierGradNav)" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-                <span class="brand-wordmark">rem<span class="text-gradient">tier</span><span class="dot-com">.com</span></span>
+                <img src="remtier-logo.png" alt="REMTIER" class="brand-logo-img">
             </a>
 
             <!-- Desktop Navigation -->
@@ -2143,20 +2146,7 @@
         <div class="container footer-inner">
             <div class="footer-left">
                 <a href="#" class="brand-logo" aria-label="Remtier Home">
-                    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:28px;height:28px;">
-                        <defs>
-                            <linearGradient id="remtierGradFooter" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00E5FF"/>
-                                <stop offset="100%" stop-color="#7C3AED"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M26 36C32.6274 36 38 30.6274 38 24C38 17.3726 32.6274 12 26 12" stroke="url(#remtierGradFooter)" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
-                        <path d="M6 34H13V26H20V18H27V11" stroke="url(#remtierGradFooter)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M20.5 25.5L17.5 28.5L20.5 31.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M29.5 25.5L32.5 28.5L29.5 31.5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M26.2 24.5L23.8 32.5" stroke="url(#remtierGradFooter)" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
-                    <span class="brand-wordmark" style="font-size:17px;">rem<span class="text-gradient">tier</span><span class="dot-com">.com</span></span>
+                    <img src="remtier-logo.png" alt="REMTIER" class="brand-logo-img-footer">
                 </a>
                 <span class="footer-copy">© 2026 Remtier (remtier.com). All rights reserved.</span>
             </div>
@@ -2251,7 +2241,8 @@
             <div class="admin-topbar">
                 <div class="admin-topbar-inner">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <span class="brand-wordmark" style="font-size:18px;">rem<span class="text-gradient">tier</span> <span style="font-size:12px;color:#94A3B8;font-weight:600;">ADMIN</span></span>
+                        <img src="remtier-logo.png" alt="REMTIER" class="brand-logo-img-footer">
+                        <span style="font-size:12px;color:#94A3B8;font-weight:600;">ADMIN</span>
                         <span class="sync-badge" style="margin-top:0;">Live Firebase</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:10px;">
